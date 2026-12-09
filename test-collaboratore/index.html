@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collaboratore che non rende? Test gratuito | Nicolò Molfetta</title>
+<meta name="description" content="10 domande, 2 minuti: scopri se il problema è il tuo collaboratore o il sistema in cui lavora. Test gratuito per titolari di PMI.">
+<link rel="canonical" href="https://www.nicolomolfetta.it/test-collaboratore/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f6f0e6">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Il tuo collaboratore non rende. È un problema suo o c'è altro?">
+<meta property="og:description" content="Test gratuito di 2 minuti per titolari di PMI.">
+<meta property="og:url" content="https://www.nicolomolfetta.it/test-collaboratore/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Test: il tuo collaboratore va tenuto o lasciato andare?",
+  "url": "https://www.nicolomolfetta.it/test-collaboratore/",
+  "inLanguage": "it-IT",
+  "author": {"@type": "Person", "name": "Nicolò Molfetta", "jobTitle": "Analista aziendale", "url": "https://www.nicolomolfetta.it/"}
+}
+</script>
+<style>
+  :root {
+    --ink: #1a1613; --ink-soft: #3a332d; --ink-muted: #6b5f57;
+    --cream: #f6f0e6; --cream-deep: #ede4d3;
+    --amber: #c2541d; --amber-deep: #9d3f12;
+    --wa: #25D366; --wa-deep: #1da851;
+    --serif: 'Fraunces', Georgia, serif; --sans: 'Hanken Grotesk', sans-serif;
+    --line: rgba(26,22,19,.1); --line-light: rgba(246,240,230,.12);
+    --errore: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--cream); color: var(--ink);
+    font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; min-height: 100vh;
+  }
+  .pagina { max-width: 44rem; margin: 0 auto; padding: 1.4rem 1.4rem 3rem; }
+  .logo { display: inline-block; font-family: var(--serif); font-size: 1.15rem; color: var(--ink); text-decoration: none; margin: 0 0 1.5rem; letter-spacing: -0.01em; }
+  .logo span { color: var(--amber); }
+
+  h1, h2, .domanda { font-family: var(--serif); font-weight: 400; letter-spacing: -0.03em; line-height: 1.05; margin: 0; text-wrap: balance; }
+  h1 em, h2 em { font-style: italic; color: var(--amber); }
+  h1 { font-size: clamp(2.5rem, 9vw, 4.4rem); }
+  h2 { font-size: clamp(2rem, 7vw, 2.9rem); }
+  .domanda { font-size: clamp(1.8rem, 6.4vw, 2.5rem); letter-spacing: -0.025em; }
+
+  .apertura { text-align: center; }
+  .apertura .lead { margin-left: auto; margin-right: auto; }
+  .lead { font-size: 1.15rem; color: var(--ink-soft); margin: 1.4rem 0 2.2rem; max-width: 32rem; }
+  .piccolo { font-size: 0.9rem; color: var(--ink-muted); }
+
+  .bottone {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3.4rem; padding: 1rem 2rem;
+    border: 0; border-radius: 100px;
+    background: var(--amber); color: #fff;
+    font: inherit; font-weight: 600; font-size: 1rem;
+    text-decoration: none; cursor: pointer;
+    box-shadow: 0 10px 24px -12px rgba(194,84,29,.7);
+  }
+  .bottone .freccia { transition: transform .2s ease; }
+  @media (hover: hover) { .bottone:hover { background: var(--amber-deep); } .bottone:hover .freccia { transform: translateX(3px); } }
+  .bottone:active { transform: translateY(1px); }
+  .bottone[disabled] { opacity: .7; cursor: default; }
+  .bottone.wa { background: var(--wa); font-weight: 700; box-shadow: 0 10px 24px -12px rgba(37,211,102,.7); }
+  @media (hover: hover) { .bottone.wa:hover { background: var(--wa-deep); } }
+  @media (max-width: 40rem) { form .bottone, .chiamata .bottone { width: 100%; } }
+
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+  .garanzie { margin: 1.1rem 0 0; }
+  .schermata[hidden] { display: none; }
+
+  /* Domande */
+  .avanzamento { display: flex; align-items: center; gap: 0.9rem; margin-bottom: 2.2rem; }
+  .avanzamento .conta { font-size: 0.9rem; color: var(--ink-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .barra { flex: 1; height: 3px; background: var(--cream-deep); border-radius: 2px; overflow: hidden; }
+  .barra span { display: block; height: 100%; width: 0; background: var(--amber); transition: width .25s ease; }
+  .consiglio { margin: 0 0 1.4rem; font-size: 1.15rem; line-height: 1.5; color: var(--ink-soft); }
+  .consiglio strong { color: var(--ink); font-weight: 700; }
+  .domanda .k { color: var(--amber); font-style: italic; }
+  .domanda .u { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .risposte { display: grid; gap: 0.7rem; margin: 2rem 0 1.5rem; }
+  .risposta {
+    text-align: left; width: 100%; min-height: 3.5rem; padding: 1rem 1.2rem;
+    border: 1.5px solid var(--line); border-radius: 14px;
+    background: #fbf7f0; color: var(--ink);
+    font: inherit; font-size: 1.0625rem; font-weight: 500; cursor: pointer;
+  }
+  @media (hover: hover) { .risposta:hover { border-color: var(--amber); } }
+  .risposta[aria-pressed="true"] { border-color: var(--amber); background: #f8e9dc; }
+  .indietro { background: none; border: 0; padding: .5rem 0; color: var(--ink-muted); font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+  /* Modulo */
+  form { margin-top: 1.75rem; display: grid; gap: 1.1rem; }
+  label { display: block; font-weight: 600; margin-bottom: .35rem; font-size: .95rem; }
+  input[type="text"], input[type="tel"], select {
+    width: 100%; min-height: 3.25rem; padding: .8rem 1rem;
+    border: 1.5px solid var(--line); border-radius: 12px;
+    background: #fbf7f0; color: var(--ink); font: inherit;
+  }
+  select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink-muted) 50%), linear-gradient(135deg, var(--ink-muted) 50%, transparent 50%); background-position: calc(100% - 1.25rem) 1.45rem, calc(100% - .9rem) 1.45rem; background-size: .35rem .35rem; background-repeat: no-repeat; padding-right: 2.5rem; }
+  input:focus, select:focus { border-color: var(--amber); outline: none; }
+  .consenso { display: flex; gap: .75rem; align-items: flex-start; font-weight: 400; font-size: .9rem; color: var(--ink-muted); }
+  .consenso input { width: 1.3rem; height: 1.3rem; margin: .15rem 0 0; accent-color: var(--amber); flex: none; }
+  .consenso a { color: var(--ink); }
+  .errore { color: var(--errore); font-size: .9375rem; margin: .35rem 0 0; }
+  .nascosto { position: absolute; left: -9999px; }
+
+  /* Risultato: la livella */
+  .avviso { margin: .9rem 0 0; }
+  .livella { margin: 2.2rem 0 .5rem; }
+  .livella-titolo { margin: 0 0 .6rem; font-size: .9rem; color: var(--ink-muted); }
+  .fiala {
+    position: relative; height: 2.75rem; border-radius: 1.4rem;
+    background: linear-gradient(180deg, #df8a55 0%, var(--amber) 55%, var(--amber-deep) 100%);
+    box-shadow: inset 0 2px 6px rgba(0,0,0,.3), 0 1px 0 #fff;
+    overflow: hidden;
+  }
+  .fiala::before, .fiala::after { content: ""; position: absolute; top: .35rem; bottom: .35rem; width: 2px; background: rgba(26,22,19,.45); }
+  .fiala::before { left: calc(50% - 1.9rem); }
+  .fiala::after { left: calc(50% + 1.9rem); }
+  .bolla {
+    position: absolute; top: 50%; left: 50%; width: 3.2rem; height: 1.7rem;
+    transform: translate(-50%, -50%); border-radius: 50%;
+    background: radial-gradient(ellipse at 40% 35%, rgba(255,255,255,.95), rgba(255,240,225,.75) 45%, rgba(255,230,210,.35) 75%);
+    box-shadow: 0 0 0 1px rgba(255,255,255,.35);
+    transition: left 1.4s cubic-bezier(.2,.8,.2,1);
+  }
+  .estremi { display: flex; justify-content: space-between; margin-top: .6rem; font-size: .95rem; font-weight: 600; }
+  .testo-risultato { margin: 1.9rem 0 0; }
+  .testo-risultato p { margin: 0 0 1rem; color: var(--ink-soft); }
+  ol.passi { margin: 1.5rem 0 0; padding: 0; list-style: none; counter-reset: passo; }
+  ol.passi li { counter-increment: passo; position: relative; padding: 1rem 0 1rem 3rem; border-top: 1px solid var(--line); }
+  ol.passi li::before {
+    content: counter(passo); position: absolute; left: 0; top: .85rem;
+    font-family: var(--serif); font-style: italic; font-size: 1.6rem; line-height: 1; color: var(--amber);
+  }
+  .chiamata { margin-top: 2.75rem; padding: 2rem 1.5rem; background: var(--ink); color: var(--cream); border-radius: 20px; }
+  .chiamata h3 { margin: 0 0 .6rem; font-family: var(--serif); font-weight: 400; font-size: 1.75rem; line-height: 1.1; letter-spacing: -.02em; }
+  .chiamata p { margin: 0 0 1.4rem; color: rgba(246,240,230,.8); }
+
+  /* Testo per Google */
+  .approfondimento { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); text-align: left; }
+  .approfondimento strong { color: var(--ink); font-weight: 700; }
+  .sott { text-decoration: underline; text-decoration-color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 4px; color: var(--ink); }
+  .approfondimento blockquote { margin: 1.4rem 0 1.6rem; padding: 0; font-family: var(--serif); font-style: italic; font-size: 1.45rem; line-height: 1.3; color: var(--ink); letter-spacing: -0.01em; text-wrap: balance; }
+  .approfondimento .bottone { margin-top: 1rem; }
+  .approfondimento h2 { font-size: 1.7rem; margin-bottom: 1rem; }
+  .approfondimento p { margin: 0 0 1rem; max-width: 36rem; color: var(--ink-soft); }
+
+  footer { margin-top: 3.5rem; font-size: .85rem; color: var(--ink-muted); display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  footer a { color: var(--ink-muted); }
+
+  @media (prefers-reduced-motion: reduce) { .bolla, .barra span, .bottone .freccia { transition: none; } }
+</style>
+</head>
+<body>
+<main class="pagina">
+  <a class="logo" href="/">Nicolò Molfetta<span>.</span></a>
+
+  <!-- Apertura -->
+  <section class="schermata apertura" id="s-apertura" aria-labelledby="titolo">
+    <h1 id="titolo">Il tuo collaboratore non rende. È un problema suo <em>o c'è altro?</em></h1>
+    <p class="lead">Rispondi a 10 domande in 2 minuti. Scopri se conviene lavorarci o lasciarlo andare.</p>
+    <button class="bottone" type="button" id="inizia">Fai il test gratuito <span class="freccia" aria-hidden="true">→</span></button>
+    <p class="garanzie piccolo">Gratis. Risultato subito. Pensato per titolari di PMI.<br>Un test di Nicolò Molfetta, analista aziendale a Varese.</p>
+
+    <div class="approfondimento">
+      <h2>Ti è mai successo con un collaboratore?</h2>
+      <p>Lunedì mattina. Arrivi in azienda e il lavoro che avevi chiesto venerdì <strong>non è fatto</strong>. Di nuovo.</p>
+      <p>Lo chiami. Alza le spalle, trova una scusa. E senti salire quella rabbia che conosci bene.</p>
+      <blockquote>“Possibile che debba sempre fare tutto io?”</blockquote>
+      <p>Così lo fai tu. Come la settimana scorsa, come quella prima. La sera torni a casa <span class="sott">stanco morto</span>, a cena hai la testa altrove, e a letto ti chiedi se <strong>non sia ora di mandarlo via</strong>.</p>
+      <p>Ma c'è una domanda che ti frena: <span class="sott">e se il prossimo fa uguale?</span></p>
+      <p><strong>Di solito dipende da due cose: dalla persona o dal sistema in cui lavora.</strong> Capire quale delle due cambia tutto.</p>
+      <p>Scoprilo nel test. Ci vogliono <span class="sott">2 minuti</span>.</p>
+      <button class="bottone" type="button" id="inizia-2">Fai il test gratuito <span class="freccia" aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <!-- Domande -->
+  <section class="schermata" id="s-domande" hidden aria-live="polite">
+    <div class="avanzamento">
+      <span class="conta" id="conta">Domanda 1 di 10</span>
+      <div class="barra" aria-hidden="true"><span id="barra"></span></div>
+    </div>
+    <p class="consiglio" id="consiglio">Pensa a <strong>un collaboratore preciso</strong>. Rispondi <strong>di getto</strong>: la prima risposta di solito è quella giusta.</p>
+    <h2 class="domanda" id="domanda" tabindex="-1"></h2>
+    <div class="risposte" id="risposte"></div>
+    <button class="indietro" type="button" id="indietro" hidden>Torna alla domanda prima</button>
+  </section>
+
+  <!-- Modulo -->
+  <section class="schermata" id="s-modulo" hidden aria-labelledby="titolo-modulo">
+    <h2 id="titolo-modulo" tabindex="-1">Il tuo risultato è pronto.</h2>
+    <p class="lead">Dove te lo mando? Te lo scrivo anche su WhatsApp, con le 3 cose da fare.</p>
+
+    <form name="test-collaboratore" method="POST" action="/test-collaboratore/" data-netlify="true" netlify-honeypot="bot-field" id="modulo" novalidate>
+      <input type="hidden" name="form-name" value="test-collaboratore">
+      <input type="hidden" name="risultato" id="f-risultato">
+      <input type="hidden" name="punteggio_sistema" id="f-s">
+      <input type="hidden" name="punteggio_persona" id="f-p">
+      <input type="hidden" name="risposte" id="f-risposte">
+      <p class="nascosto"><label>Non compilare: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+      <div>
+        <label for="nome">Nome</label>
+        <input type="text" id="nome" name="nome" autocomplete="given-name" required>
+      </div>
+      <div>
+        <label for="azienda">Azienda</label>
+        <input type="text" id="azienda" name="azienda" autocomplete="organization">
+      </div>
+      <div>
+        <label for="collaboratori">Quanti collaboratori hai?</label>
+        <select id="collaboratori" name="collaboratori">
+          <option value="">Scegli</option>
+          <option>1-5</option>
+          <option>6-15</option>
+          <option>16-50</option>
+          <option>Oltre 50</option>
+        </select>
+      </div>
+      <div>
+        <label for="whatsapp">Numero WhatsApp</label>
+        <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="Es. 333 123 4567" required>
+      </div>
+      <div>
+        <label class="consenso" for="privacy">
+          <input type="checkbox" id="privacy" name="privacy" value="accettata" required>
+          <span>Ho letto l'<a href="/privacy" target="_blank" rel="noopener">informativa privacy</a> e accetto di essere ricontattato.</span>
+        </label>
+      </div>
+      <p class="errore" id="errore" role="alert" hidden></p>
+      <button class="bottone" type="submit" id="invia">Vedi il risultato</button>
+    </form>
+  </section>
+
+  <!-- Risultato -->
+  <section class="schermata" id="s-risultato" hidden aria-labelledby="titolo-risultato">
+    <h2 id="titolo-risultato" tabindex="-1"></h2>
+
+    <p class="avviso piccolo">A breve ti scrivo anche su WhatsApp.</p>
+
+    <div class="livella" role="img" id="livella-desc">
+      <p class="livella-titolo" aria-hidden="true">Da che parte pende il problema</p>
+      <div class="fiala"><span class="bolla" id="bolla"></span></div>
+      <div class="estremi"><span><b>La persona</b></span><span><b>Il sistema</b></span></div>
+    </div>
+
+    <div class="testo-risultato">
+      <p id="testo-risultato"></p>
+      <ol class="passi" id="passi"></ol>
+    </div>
+
+    <div class="chiamata">
+      <h3>Vuoi capire cosa fare nel tuo caso?</h3>
+      <p>Parliamone 30 minuti, gratis. Mi racconti la situazione e ti dico come la vedo. Se non posso aiutarti, te lo dico subito.</p>
+      <a class="bottone wa" id="whatsapp-link" href="https://wa.me/393509863542" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+    </div>
+  </section>
+
+  <footer>
+    <a href="/">nicolomolfetta.it</a>
+    <a href="/privacy">Privacy</a>
+    <a href="/note-legali">Note legali</a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var WHATSAPP = "393509863542";
+
+  // s = punti sistema, p = punti persona
+  var DOMANDE = [
+    { q: "Ha un [[ruolo chiaro]], con un __risultato__ di cui risponde?", r: [["Sì, scritto", 0, 0], ["Più o meno", 1, 0], ["No", 2, 0]] },
+    { q: "Sa con quali [[numeri]] __valuti__ il suo lavoro?", r: [["Sì", 0, 0], ["Più o meno", 1, 0], ["No", 2, 0]] },
+    { q: "Quando __sbaglia__, glielo fai notare [[subito]]?", r: [["Sempre", 0, 0], ["A volte", 1, 0], ["Solo quando sbotto", 2, 0]] },
+    { q: "Gli hai mai detto __a voce__, in modo chiaro, [[cosa non va]] e cosa ti aspetti?", r: [["Sì", 0, 0], ["Solo qualche accenno", 1, 0], ["No", 2, 0]] },
+    { q: "Chi aveva quel ruolo __prima di lui__ aveva [[problemi simili]]?", r: [["No", 0, 0], ["In parte", 1, 0], ["Sì, uguali", 2, 0]] },
+    { q: "Le __decisioni__ del suo lavoro passano [[comunque da te]]?", r: [["No", 0, 0], ["Alcune", 1, 0], ["Quasi tutte", 2, 0]] },
+    { q: "Dopo che gli hai __chiarito__ una cosa, [[migliora]]?", r: [["Sì", 0, 0], ["Per un po'", 0, 1], ["No, mai", 0, 2]] },
+    { q: "Con i __colleghi__ [[come si comporta]]?", r: [["Collabora", 0, 0], ["Si fa i fatti suoi", 0, 1], ["Si lamenta e li demotiva", 0, 2]] },
+    { q: "Quando __sbaglia__, [[cosa fa]]?", r: [["Ammette e rimedia", 0, 0], ["Si giustifica", 0, 1], ["Dà la colpa agli altri", 0, 2]] },
+    { q: "C'è stato __un periodo__ in cui [[lavorava bene]]?", r: [["Sì", 1, 0], ["Non saprei", 0, 0], ["No, mai", 0, 2]] }
+  ];
+  var MAX_S = 13, MAX_P = 8;
+
+  var RISULTATI = {
+    A: {
+      titolo: "Prima di lasciarlo andare, sistema il terreno.",
+      testo: "Dalle tue risposte il problema non è soprattutto lui. Mancano alcune cose intorno a lui: un risultato chiaro di cui rispondere, dei numeri, correzioni fatte subito. Se lo lasci andare adesso, è probabile che il prossimo dia gli stessi problemi.",
+      passi: ["Scrivi in 5 righe il risultato di cui risponde, non l'elenco dei compiti.", "Scegli 1 o 2 numeri per guardare il suo lavoro ogni settimana.", "Fai una conversazione chiara: cosa non va, cosa ti aspetti, entro quando."]
+    },
+    A0: {
+      titolo: "La situazione è meno grave di come la vivi.",
+      testo: "Dalle tue risposte le basi ci sono quasi tutte, sia intorno a lui sia in lui. Spesso basta rendere più chiaro il risultato che ti aspetti e guardarlo insieme ogni settimana.",
+      passi: ["Scrivi in 5 righe il risultato di cui risponde, non l'elenco dei compiti.", "Scegli 1 o 2 numeri per guardare il suo lavoro ogni settimana.", "Fissa 15 minuti a settimana per guardarli insieme."]
+    },
+    B: {
+      titolo: "Hai fatto la tua parte. Ora serve una decisione.",
+      testo: "Dalle tue risposte intorno a lui le cose ci sono: ruolo, numeri, correzioni. Eppure non cambia. Tenere una persona così costa anche agli altri, ogni settimana.",
+      passi: ["Fai un'ultima conversazione chiara, con obiettivi precisi e una scadenza breve.", "In quel periodo segna per iscritto cosa succede: fatti, non impressioni.", "Alla scadenza decidi. Per gli aspetti contrattuali fatti seguire dal tuo consulente del lavoro."]
+    },
+    C: {
+      titolo: "Il problema è doppio: la persona e il sistema.",
+      testo: "Dalle tue risposte ci sono segnali su di lui, ma mancano anche delle cose intorno a lui. Se decidi solo sulla persona, rischi di ritrovarti allo stesso punto con il prossimo.",
+      passi: ["Prima chiarisci ruolo e numeri, per lui e per chi verrà dopo.", "Poi fai una conversazione chiara, con una scadenza.", "Decidi sui fatti di quel periodo, non sull'umore della giornata."]
+    }
+  };
+
+  var risposte = new Array(DOMANDE.length);
+  var indice = 0;
+  var esito = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var schermate = ["s-apertura", "s-domande", "s-modulo", "s-risultato"];
+
+  function traccia(evento, dati) {
+    window.dataLayer = window.dataLayer || [];
+    var o = { event: evento };
+    for (var k in dati) o[k] = dati[k];
+    window.dataLayer.push(o);
+    // Conversione Google Ads: inserire qui l'ID quando la campagna è pronta
+    // if (evento === "test_contatto" && window.gtag) gtag("event", "conversion", { send_to: "AW-XXXXXXXXX/XXXXXXXX" });
+  }
+
+  function mostra(id, fuoco) {
+    schermate.forEach(function (s) { $(s).hidden = (s !== id); });
+    window.scrollTo(0, 0);
+    if (fuoco) { var el = $(fuoco); if (el) el.focus({ preventScroll: true }); }
+  }
+
+  function disegnaDomanda() {
+    var d = DOMANDE[indice];
+    $("conta").textContent = "Domanda " + (indice + 1) + " di " + DOMANDE.length;
+    $("barra").style.width = (indice / DOMANDE.length * 100) + "%";
+    $("consiglio").hidden = indice !== 0;
+    $("domanda").innerHTML = d.q.replace(/\[\[(.+?)\]\]/g, '<span class="k">$1</span>').replace(/__(.+?)__/g, '<span class="u">$1</span>');
+    var box = $("risposte");
+    box.innerHTML = "";
+    d.r.forEach(function (r, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "risposta";
+      b.textContent = r[0];
+      b.setAttribute("aria-pressed", risposte[indice] === i ? "true" : "false");
+      b.addEventListener("click", function () { scegli(i); });
+      box.appendChild(b);
+    });
+    $("indietro").hidden = indice === 0;
+  }
+
+  function scegli(i) {
+    risposte[indice] = i;
+    if (indice < DOMANDE.length - 1) {
+      indice++;
+      disegnaDomanda();
+      $("domanda").focus({ preventScroll: true });
+    } else {
+      $("barra").style.width = "100%";
+      calcola();
+      traccia("test_completato", { risultato: esito.codice });
+      mostra("s-modulo", "titolo-modulo");
+    }
+  }
+
+  function calcola() {
+    var S = 0, P = 0;
+    risposte.forEach(function (r, i) { S += DOMANDE[i].r[r][1]; P += DOMANDE[i].r[r][2]; });
+    var s = S / MAX_S, p = P / MAX_P, d = p - s, codice;
+    if (s >= 0.5 && p >= 0.5) codice = "C";
+    else if (d >= 0.15) codice = "B";
+    else if (-d >= 0.15) codice = "A";
+    else if (Math.max(s, p) >= 0.45) codice = "C";
+    else codice = "A0";
+    esito = { codice: codice, S: S, P: P, s: s, p: p };
+  }
+
+  function mostraRisultato() {
+    var r = RISULTATI[esito.codice];
+    $("titolo-risultato").textContent = r.titolo;
+    $("testo-risultato").textContent = r.testo;
+    var ol = $("passi");
+    ol.innerHTML = "";
+    r.passi.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ol.appendChild(li); });
+
+    // La bolla pende verso il lato più pesante: persona a sinistra, sistema a destra
+    var pos = 50 + (esito.s - esito.p) * 45;
+    pos = Math.max(12, Math.min(88, pos));
+    var bolla = $("bolla");
+    bolla.style.left = "50%";
+    $("livella-desc").setAttribute("aria-label", "Livella: il problema pende verso " + (pos < 45 ? "la persona" : pos > 55 ? "il sistema" : "entrambi i lati"));
+
+    var lettera = esito.codice === "A0" ? "A" : esito.codice;
+    var msg = "Ciao Nicolò, ho fatto il test sul collaboratore. Risultato: " + lettera + ". Vorrei parlarne.";
+    $("whatsapp-link").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+
+    mostra("s-risultato", "titolo-risultato");
+    requestAnimationFrame(function () { requestAnimationFrame(function () { bolla.style.left = pos + "%"; }); });
+  }
+
+  function codifica(form) {
+    var parti = [];
+    new FormData(form).forEach(function (v, k) { parti.push(encodeURIComponent(k) + "=" + encodeURIComponent(v)); });
+    return parti.join("&");
+  }
+
+  function avvia() {
+    traccia("test_iniziato", {});
+    indice = 0;
+    disegnaDomanda();
+    mostra("s-domande", "domanda");
+  }
+  $("inizia").addEventListener("click", avvia);
+  $("inizia-2").addEventListener("click", avvia);
+
+  $("indietro").addEventListener("click", function () {
+    if (indice > 0) { indice--; disegnaDomanda(); $("domanda").focus({ preventScroll: true }); }
+  });
+
+  $("modulo").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, err = $("errore");
+    var tel = f.whatsapp.value.replace(/[^\d+]/g, "");
+    var problemi = [];
+    if (!f.nome.value.trim()) problemi.push("il nome");
+    if (tel.replace("+", "").length < 8) problemi.push("un numero WhatsApp valido");
+    if (!f.privacy.checked) problemi.push("la spunta sulla privacy");
+    if (problemi.length) {
+      var elenco = problemi.length > 1 ? problemi.slice(0, -1).join(", ") + " e " + problemi[problemi.length - 1] : problemi[0];
+      err.textContent = "Per vedere il risultato servono " + elenco + ".";
+      err.hidden = false;
+      return;
+    }
+    err.hidden = true;
+
+    $("f-risultato").value = esito.codice;
+    $("f-s").value = esito.S + "/" + MAX_S;
+    $("f-p").value = esito.P + "/" + MAX_P;
+    $("f-risposte").value = risposte.map(function (r, i) { return (i + 1) + ") " + DOMANDE[i].r[r][0]; }).join(" | ");
+
+    var bottone = $("invia");
+    bottone.disabled = true;
+    bottone.textContent = "Un attimo…";
+
+    fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: codifica(f) })
+      .catch(function (x) { console.warn("Invio modulo non riuscito:", x); })
+      .then(function () {
+        traccia("test_contatto", { risultato: esito.codice });
+        mostraRisultato();
+      });
+  });
+
+  $("whatsapp-link").addEventListener("click", function () {
+    traccia("test_whatsapp", { risultato: esito ? esito.codice : "" });
+  });
+})();
+</script>
+</body>
+</html>
