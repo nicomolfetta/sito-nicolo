@@ -116,6 +116,15 @@
 
   /* Risultato: la livella */
   .avviso { margin: .9rem 0 0; }
+  .saluto { margin: 0 0 .6rem; font-size: 1.05rem; color: var(--ink-soft); }
+  .saluto strong { color: var(--ink); }
+  .sottotitolo { margin: 2rem 0 .4rem; font-family: var(--sans); font-size: 1rem; font-weight: 700; color: var(--ink); }
+  ul.segnali { margin: 0; padding: 0; list-style: none; }
+  ul.segnali li { position: relative; padding: .55rem 0 .55rem 1.5rem; color: var(--ink); }
+  ul.segnali li::before { content: ""; position: absolute; left: 0; top: 1.15rem; width: .7rem; height: 2px; background: var(--amber); }
+  .costo { margin: 1.8rem 0 0; font-family: var(--serif); font-style: italic; font-size: 1.35rem; line-height: 1.35; color: var(--ink); letter-spacing: -.01em; }
+  .chiamata strong { color: var(--cream); }
+  .chiamata .nota { margin: 1rem 0 0; font-size: .9rem; color: rgba(246,240,230,.65); }
   .livella { margin: 2.2rem 0 .5rem; }
   .livella-titolo { margin: 0 0 .6rem; font-size: .9rem; color: var(--ink-muted); }
   .fiala {
@@ -145,7 +154,8 @@
   }
   .chiamata { margin-top: 2.75rem; padding: 2rem 1.5rem; background: var(--ink); color: var(--cream); border-radius: 20px; }
   .chiamata h3 { margin: 0 0 .6rem; font-family: var(--serif); font-weight: 400; font-size: 1.75rem; line-height: 1.1; letter-spacing: -.02em; }
-  .chiamata p { margin: 0 0 1.4rem; color: rgba(246,240,230,.8); }
+  .chiamata p { margin: 0 0 1rem; color: rgba(246,240,230,.85); }
+  .chiamata .bottone { margin-top: .6rem; }
 
   /* Testo per Google */
   .approfondimento { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); text-align: left; }
@@ -246,8 +256,8 @@
 
   <!-- Risultato -->
   <section class="schermata" id="s-risultato" hidden aria-labelledby="titolo-risultato">
+    <p class="saluto" id="saluto"></p>
     <h2 id="titolo-risultato" tabindex="-1"></h2>
-
     <p class="avviso piccolo">A breve ti scrivo anche su WhatsApp.</p>
 
     <div class="livella" role="img" id="livella-desc">
@@ -258,13 +268,21 @@
 
     <div class="testo-risultato">
       <p id="testo-risultato"></p>
+      <div id="segnali-box">
+        <h3 class="sottotitolo">I segnali nelle tue risposte</h3>
+        <ul class="segnali" id="segnali"></ul>
+      </div>
+      <p class="costo" id="costo"></p>
+      <h3 class="sottotitolo">Da dove partirei</h3>
       <ol class="passi" id="passi"></ol>
     </div>
 
     <div class="chiamata">
-      <h3>Vuoi capire cosa fare nel tuo caso?</h3>
-      <p>Parliamone 30 minuti, gratis. Mi racconti la situazione e ti dico come la vedo. Se non posso aiutarti, te lo dico subito.</p>
-      <a class="bottone wa" id="whatsapp-link" href="https://wa.me/393509863542" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+      <h3>Sapere cosa fare è la parte facile.</h3>
+      <p>Il difficile è farlo con <strong>quella</strong> persona, nella <strong>tua</strong> azienda, senza che dopo due settimane torni tutto come prima.</p>
+      <p>È lì che entro in gioco io. Parliamo del tuo caso: mi racconti la situazione, guardiamo insieme le tue risposte e decidiamo il primo passo concreto. Se non posso aiutarti, te lo dico subito.</p>
+      <a class="bottone wa" id="whatsapp-link" href="https://wa.me/393509863542" target="_blank" rel="noopener">Parliamo del tuo caso <span class="freccia" aria-hidden="true">→</span></a>
+      <p class="nota">Mi scrivi su WhatsApp, ti rispondo io, di persona.</p>
     </div>
   </section>
 
@@ -296,26 +314,45 @@
 
   var RISULTATI = {
     A: {
-      titolo: "Prima di lasciarlo andare, sistema il terreno.",
-      testo: "Dalle tue risposte il problema non è soprattutto lui. Mancano alcune cose intorno a lui: un risultato chiaro di cui rispondere, dei numeri, correzioni fatte subito. Se lo lasci andare adesso, è probabile che il prossimo dia gli stessi problemi.",
+      titolo: "Il problema non è lui. È il terreno su cui lavora.",
+      testo: "Dalle tue risposte, intorno a lui mancano pezzi importanti. Finché mancano, anche un collaboratore valido finisce per fare il minimo. La buona notizia è che questa è la parte che dipende da te. E quando cambia, spesso cambia anche lui.",
+      costo: "Se lo mandi via adesso, è probabile che tra sei mesi tu sia di nuovo qui, a rifare questo test pensando a qualcun altro.",
       passi: ["Scrivi in 5 righe il risultato di cui risponde, non l'elenco dei compiti.", "Scegli 1 o 2 numeri per guardare il suo lavoro ogni settimana.", "Fai una conversazione chiara: cosa non va, cosa ti aspetti, entro quando."]
     },
     A0: {
       titolo: "La situazione è meno grave di come la vivi.",
-      testo: "Dalle tue risposte le basi ci sono quasi tutte, sia intorno a lui sia in lui. Spesso basta rendere più chiaro il risultato che ti aspetti e guardarlo insieme ogni settimana.",
+      testo: "Dalle tue risposte le basi ci sono quasi tutte, sia intorno a lui sia in lui. Eppure qualcosa ti ha spinto a fare questo test.",
+      costo: "Spesso è un dettaglio che nessuno ha mai detto ad alta voce. Trovarlo adesso evita che diventi un problema vero.",
       passi: ["Scrivi in 5 righe il risultato di cui risponde, non l'elenco dei compiti.", "Scegli 1 o 2 numeri per guardare il suo lavoro ogni settimana.", "Fissa 15 minuti a settimana per guardarli insieme."]
     },
     B: {
-      titolo: "Hai fatto la tua parte. Ora serve una decisione.",
-      testo: "Dalle tue risposte intorno a lui le cose ci sono: ruolo, numeri, correzioni. Eppure non cambia. Tenere una persona così costa anche agli altri, ogni settimana.",
+      titolo: "Hai fatto la tua parte. Adesso serve una decisione.",
+      testo: "Dalle tue risposte, intorno a lui le cose ci sono: ruolo, numeri, correzioni. Eppure non cambia.",
+      costo: "Ogni settimana che passa costa a te, e costa agli altri: guardano, e imparano che qui si può fare il minimo. Rimandare è già una decisione.",
       passi: ["Fai un'ultima conversazione chiara, con obiettivi precisi e una scadenza breve.", "In quel periodo segna per iscritto cosa succede: fatti, non impressioni.", "Alla scadenza decidi. Per gli aspetti contrattuali fatti seguire dal tuo consulente del lavoro."]
     },
     C: {
-      titolo: "Il problema è doppio: la persona e il sistema.",
-      testo: "Dalle tue risposte ci sono segnali su di lui, ma mancano anche delle cose intorno a lui. Se decidi solo sulla persona, rischi di ritrovarti allo stesso punto con il prossimo.",
+      titolo: "Il problema è doppio: lui, e quello che gli sta intorno.",
+      testo: "Dalle tue risposte ci sono segnali su di lui, ma mancano anche pezzi intorno a lui. È la situazione più insidiosa.",
+      costo: "Se decidi solo sulla persona, rischi di sostituirla e ritrovarti allo stesso punto con la prossima. Se sistemi solo il contorno, rischi di tenerti qualcuno che frena tutti.",
       passi: ["Prima chiarisci ruolo e numeri, per lui e per chi verrà dopo.", "Poi fai una conversazione chiara, con una scadenza.", "Decidi sui fatti di quel periodo, non sull'umore della giornata."]
     }
   };
+
+  // Segnali: per ogni domanda, il testo legato alla risposta data (indice risposta -> [testo, peso])
+  var SEGNALI = [
+    { 1: ["Il suo ruolo è chiaro solo più o meno.", 1], 2: ["Non ha un ruolo chiaro, con un risultato di cui rispondere.", 2] },
+    { 1: ["Sa solo in parte con quali numeri lo valuti.", 1], 2: ["Non sa con quali numeri valuti il suo lavoro.", 2] },
+    { 1: ["Gli errori glieli fai notare solo a volte.", 1], 2: ["Gli errori glieli fai notare solo quando sbotti.", 2] },
+    { 1: ["Cosa non va gliel'hai detto solo a mezze parole.", 1], 2: ["Non gli hai mai detto chiaramente cosa non va.", 2] },
+    { 1: ["Chi c'era prima di lui aveva in parte gli stessi problemi.", 1], 2: ["Chi c'era prima di lui aveva gli stessi problemi.", 2] },
+    { 1: ["Alcune decisioni del suo lavoro passano da te.", 1], 2: ["Le decisioni del suo lavoro passano quasi tutte da te.", 2] },
+    { 1: ["Quando gli chiarisci le cose migliora, ma solo per un po'.", 1], 2: ["Anche dopo che gli chiarisci le cose, non migliora.", 2] },
+    { 1: ["Con i colleghi si fa i fatti suoi.", 1], 2: ["Con i colleghi si lamenta e li demotiva.", 2] },
+    { 1: ["Quando sbaglia, si giustifica.", 1], 2: ["Quando sbaglia, dà la colpa agli altri.", 2] },
+    { 0: ["C'è stato un periodo in cui lavorava bene: nel frattempo qualcosa è cambiato.", 1.5], 2: ["Non c'è mai stato un periodo in cui lavorava bene.", 2] }
+  ];
+  var nome = "";
 
   var risposte = new Array(DOMANDE.length);
   var indice = 0;
@@ -387,6 +424,18 @@
 
   function mostraRisultato() {
     var r = RISULTATI[esito.codice];
+    var saluto = $("saluto");
+    saluto.textContent = "";
+    if (nome) { var st = document.createElement("strong"); st.textContent = nome; saluto.appendChild(st); saluto.appendChild(document.createTextNode(", ecco cosa emerge dal test.")); }
+    else { saluto.textContent = "Ecco cosa emerge dal test."; }
+    var lista = [];
+    risposte.forEach(function (r, i) { var x = SEGNALI[i][r]; if (x) lista.push({ t: x[0], w: x[1], i: i }); });
+    lista.sort(function (a, b) { return b.w - a.w || a.i - b.i; });
+    var ul = $("segnali");
+    ul.innerHTML = "";
+    lista.slice(0, 3).forEach(function (x) { var li = document.createElement("li"); li.textContent = x.t; ul.appendChild(li); });
+    $("segnali-box").hidden = lista.length === 0;
+    $("costo").textContent = r.costo;
     $("titolo-risultato").textContent = r.titolo;
     $("testo-risultato").textContent = r.testo;
     var ol = $("passi");
@@ -401,7 +450,7 @@
     $("livella-desc").setAttribute("aria-label", "Livella: il problema pende verso " + (pos < 45 ? "la persona" : pos > 55 ? "il sistema" : "entrambi i lati"));
 
     var lettera = esito.codice === "A0" ? "A" : esito.codice;
-    var msg = "Ciao Nicolò, ho fatto il test sul collaboratore. Risultato: " + lettera + ". Vorrei parlarne.";
+    var msg = "Ciao Nicolò" + (nome ? ", sono " + nome : "") + ". Ho fatto il test sul collaboratore, risultato " + lettera + ". Vorrei parlarne.";
     $("whatsapp-link").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
 
     mostra("s-risultato", "titolo-risultato");
@@ -443,6 +492,8 @@
     }
     err.hidden = true;
 
+    nome = f.nome.value.trim().split(/\s+/)[0] || "";
+    if (nome) nome = nome.charAt(0).toUpperCase() + nome.slice(1);
     $("f-risultato").value = esito.codice;
     $("f-s").value = esito.S + "/" + MAX_S;
     $("f-p").value = esito.P + "/" + MAX_P;
