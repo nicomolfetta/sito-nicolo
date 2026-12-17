@@ -111,7 +111,8 @@ for (const f of files) {
   const imgM = html.match(/<img[^>]*\bsrc=['"]([^'"]+)['"]/i);
   const immagine = imgM ? (imgM[1].startsWith('http') ? imgM[1] : SITE + imgM[1]) : '';
 
-  articoli.push({ slug, titolo, estratto, data, categoria, immagine, dataMancante });
+  const modificato = (meta(html, 'property', 'article:modified_time') || data).slice(0, 10);
+  articoli.push({ slug, titolo, estratto, data, modificato, categoria, immagine, dataMancante });
 }
 
 articoli.sort((a, b) => new Date(b.data) - new Date(a.data));
@@ -120,6 +121,16 @@ articoli.sort((a, b) => new Date(b.data) - new Date(a.data));
 fs.writeFileSync(OUT, JSON.stringify(articoli.map(({ slug, titolo, estratto, data }) => ({ slug, titolo, estratto, data })), null, 2), 'utf8');
 
 // ---- SEO DEGLI ARTICOLI ----
+
+// Pagina pilastro: ogni articolo la linka, con un testo del link che cambia
+// a rotazione (mai la stessa ancora ovunque).
+const PILASTRO = 'azienda-dipende-dal-titolare';
+const ANCORE_PILASTRO = [
+  'come far funzionare l\'azienda senza di te',
+  'cosa fare se in azienda passa tutto da te',
+  'la guida per smettere di fare tutto da solo',
+  'perché l\'azienda non deve dipendere dal titolare'
+];
 
 // "Leggi anche": 3 articoli della stessa categoria, scelti a rotazione
 // così ogni articolo riceve link da altri articoli (nessuno resta orfano).
@@ -174,7 +185,7 @@ for (const a of articoli) {
         headline: a.titolo.slice(0, 110),
         description: a.estratto,
         datePublished: a.data,
-        dateModified: a.data,
+        dateModified: a.modificato,
         inLanguage: 'it-IT',
         articleSection: a.categoria,
         mainEntityOfPage: url,
@@ -218,7 +229,10 @@ for (const a of articoli) {
     ? '<p class="seo-test">Hai un collaboratore che non rende e non sai se il problema è lui o il sistema? ' +
       '<a href="/test-collaboratore/">Fai il test gratuito: 10 domande, 2 minuti</a>.</p>'
     : '';
-  const blocco = '\n<!-- SEO:CORRELATI -->\n' + test +
+  const iPil = articoli.indexOf(a) % ANCORE_PILASTRO.length;
+  const pil = a.slug === PILASTRO ? '' :
+    '<p class="seo-test">Il punto da cui parte tutto: <a href="/blog/' + PILASTRO + '.html">' + ANCORE_PILASTRO[iPil] + '</a>.</p>';
+  const blocco = '\n<!-- SEO:CORRELATI -->\n' + pil + test +
     '<nav class="seo-correlati" aria-label="Articoli correlati"><h2>Leggi anche</h2><ul>' + lista + '</ul></nav>\n' +
     '<!-- /SEO:CORRELATI -->\n';
   if (html.includes('<div class="cta-box">')) html = html.replace('<div class="cta-box">', blocco + '<div class="cta-box">');
@@ -258,7 +272,7 @@ const urls = [
   { loc: SITE + '/', lastmod: oggi, priority: '1.0' },
   { loc: SITE + '/blog/', lastmod: articoli[0] ? articoli[0].data : oggi, priority: '0.8' },
   { loc: SITE + '/test-collaboratore/', lastmod: oggi, priority: '0.8' },
-  ...articoli.map(a => ({ loc: SITE + '/blog/' + a.slug + '.html', lastmod: a.data, priority: '0.7' }))
+  ...articoli.map(a => ({ loc: SITE + '/blog/' + a.slug + '.html', lastmod: a.modificato, priority: '0.7' }))
 ];
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
