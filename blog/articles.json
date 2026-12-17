@@ -1,1 +1,476 @@
-[{"slug":"azienda-dipende-dal-titolare","titolo":"Perché la tua azienda dipende ancora da te","estratto":"Se domani ti fermi per tre mesi, l'azienda regge? Il problema non è la delega.","data":"2025-06-13"}]
+[
+  {
+    "slug": "azienda-dipende-dal-titolare",
+    "titolo": "Perché la tua azienda dipende ancora da te (e come uscirne)",
+    "estratto": "Se l'azienda si ferma quando ti assenti, il problema non è la delega: è l'assenza di un sistema. Ecco come renderla autonoma con il metodo OSM.",
+    "data": "2026-12-14"
+  },
+  {
+    "slug": "collaboratore-pigro-problema-chiarezza-obiettivi",
+    "titolo": "Il tuo collaboratore non è pigro. Semplicemente non sa cosa dovrebbe vedere quando ha finito",
+    "estratto": "Pensi che il tuo team sia demotivato? Scopri perché il problema non è la motivazione ma la chiarezza. Guida pratica per imprenditori.",
+    "data": "2026-09-26"
+  },
+  {
+    "slug": "stipendio-alto-perche-migliore-collaboratore-lascia",
+    "titolo": "Lo stipendio più alto che paghi potrebbe essere il motivo per cui il tuo migliore collaboratore ti sta lasciando",
+    "estratto": "Uno stipendio alto non fidelizza: rilassa. Scopri perché la retribuzione perfetta è leggermente scomoda, e come strutturarla senza sbagliare.",
+    "data": "2026-09-25"
+  },
+  {
+    "slug": "non-e-la-tua-idea-a-fallire",
+    "titolo": "Non è la tua idea a fallire. È la squadra che le hai affidato",
+    "estratto": "Perché l'idea di business conta meno di chi la porta avanti. Scopri il vero motivo per cui certe aziende non decollano mai.",
+    "data": "2026-09-24"
+  },
+  {
+    "slug": "collega-difficile-problema-evitarlo",
+    "titolo": "Non è lui il problema. È che tu lo eviti da sei mesi",
+    "estratto": "Perché evitare la persona tossica in azienda ti costa più di quanto pensi. La lista di 14 domande per scoprirlo (e cosa fare dopo).",
+    "data": "2026-09-23"
+  },
+  {
+    "slug": "piu-lavori-duro-piu-azienda-piccola",
+    "titolo": "Perché più lavori duro nella tua azienda, più la stai rendendo piccola",
+    "estratto": "Più il titolare lavora sodo, più l'azienda rischia di restare piccola. Scopri perché e cosa fare per invertire la rotta.",
+    "data": "2026-09-22"
+  },
+  {
+    "slug": "manager-piu-bravo-problema-piu-grande",
+    "titolo": "Il tuo manager più bravo è probabilmente il tuo problema più grande",
+    "estratto": "Se il tuo responsabile sa fare tutto meglio degli altri, forse è proprio lui il collo di bottiglia. Scopri perché.",
+    "data": "2026-09-21"
+  },
+  {
+    "slug": "errori-imprenditore-scriverli-ti-rende-forte",
+    "titolo": "Perché gli imprenditori più bravi che conosci si sentono in colpa più spesso di te (e non è un difetto)",
+    "estratto": "Non è l'errore a bloccare un'azienda, ma la scusa che ti racconti dopo. Scopri il metodo per invertire la rotta prima che diventi abitudine.",
+    "data": "2026-09-20"
+  },
+  {
+    "slug": "cliente-si-allontana-problema-non-aspettare",
+    "titolo": "Quando un cliente si allontana, la peggior cosa che puoi fare è aspettare che torni da solo",
+    "estratto": "Quando un cliente rallenta il rapporto, la reazione istintiva è sbagliata. Scopri l'approccio contro-intuitivo che salva le relazioni di valore.",
+    "data": "2026-09-19"
+  },
+  {
+    "slug": "candidato-perfetto-non-esiste-quello-che-sai-preparare",
+    "titolo": "Il candidato perfetto non esiste. Esiste solo quello che sai preparare",
+    "estratto": "Ogni candidato che incontri è già stato scartato o si è scartato da solo. Scopri come trasformare questo dato in un vantaggio nella selezione.",
+    "data": "2026-09-18"
+  },
+  {
+    "slug": "socio-tossico-perche-non-devi-convincerlo",
+    "titolo": "Il tuo miglior cliente ti sta drenando l'azienda. E tu lo chiami «fedeltà»",
+    "estratto": "Non tutti i rapporti aziendali vanno sanati. Scopri perché smettere di avere ragione con chi ti demotiva è la strategia più profittevole.",
+    "data": "2026-09-17"
+  },
+  {
+    "slug": "miglior-collaboratore-smesso-crescere-motivo",
+    "titolo": "Il tuo miglior collaboratore ha smesso di crescere. Il motivo non è quello che pensi",
+    "estratto": "Non è pigrizia né incompetenza: scopri il blocco invisibile che frena team e imprenditori, e come eliminarlo in azienda.",
+    "data": "2026-09-16"
+  },
+  {
+    "slug": "perche-azienda-non-cresce-non-e-mercato",
+    "titolo": "Perché la tua azienda non cresce (e non è colpa del mercato)",
+    "estratto": "Non sono i clienti né la crisi a frenare la tua PMI. È qualcosa che succede al vertice, prima ancora che in ufficio. Scopri cosa.",
+    "data": "2026-09-15"
+  },
+  {
+    "slug": "collaboratore-tossico-non-esiste-la-verita",
+    "titolo": "Il vero motivo per cui quel collaboratore ti sta «rovinando» l'azienda (e non è colpa sua)",
+    "estratto": "Perché il collega demotivante ha meno potere di quanto pensi. La scoperta controintuitiva che cambia il modo di guidare un'azienda.",
+    "data": "2026-09-13"
+  },
+  {
+    "slug": "fatturato-in-calo-problema-non-mercato",
+    "titolo": "Se il tuo fatturato cala, festeggia: è la miglior notizia che potevi ricevere",
+    "estratto": "Scopri perché le aziende che crescono davvero non incolpano la crisi. Un'analisi controintuitiva su cosa blocca (e sblocca) il fatturato.",
+    "data": "2026-09-12"
+  },
+  {
+    "slug": "non-hai-problema-di-tempo-premi-mal-assegnati",
+    "titolo": "Non hai un problema di tempo. Hai un problema di premi mal assegnati",
+    "estratto": "Scopri perché non avere tempo è un sintomo, non un problema. La soluzione non è correre di più: è smettere di premiare le crisi.",
+    "data": "2026-09-11"
+  },
+  {
+    "slug": "delegare-in-azienda-errore-che-rovina-risultati",
+    "titolo": "Delegare non significa liberarti del lavoro che odi. Significa fare l'opposto.",
+    "estratto": "Perché delegare le attività che non sai fare è un errore che ti si ritorce contro. La regola che pochi imprenditori applicano davvero.",
+    "data": "2026-09-10"
+  },
+  {
+    "slug": "collega-in-crisi-problema-patto-firmato",
+    "titolo": "Il collega che ti manda in crisi non è il problema. Il problema è il patto che hai firmato con lui",
+    "estratto": "Non è la persona difficile il problema: è il patto che l'hai lasciata firmare. Scopri perché e come uscirne.",
+    "data": "2026-09-09"
+  },
+  {
+    "slug": "team-non-disobbedisce-problema-chiarezza-leadership",
+    "titolo": "Il tuo team non ti disobbedisce. Ti sta solo dicendo che non hai deciso davvero",
+    "estratto": "Il team non esegue? Il problema non è la disciplina, ma la chiarezza. Scopri l'errore di leadership che frena la tua PMI.",
+    "data": "2026-09-08"
+  },
+  {
+    "slug": "dipendente-mediocre-che-stai-proteggendo-tu",
+    "titolo": "Non è il tuo collaboratore scarso. Sei tu che ti sei abituato.",
+    "estratto": "Non è pigrizia: è un meccanismo psicologico che trasforma i tuoi standard senza che tu te ne accorga. Scopri come fermarlo prima che sia tardi.",
+    "data": "2026-09-07"
+  },
+  {
+    "slug": "hai-assunto-le-persone-giuste-perche-non-rendono",
+    "titolo": "Hai assunto le persone giuste. Allora perché rendono come quelle sbagliate?",
+    "estratto": "Non è un problema di competenze. Scopri perché il team che hai costruito potrebbe essere il freno silenzioso alla tua azienda.",
+    "data": "2026-09-06"
+  },
+  {
+    "slug": "perche-azienda-non-cresce-vero-motivo",
+    "titolo": "Il vero motivo per cui la tua azienda non supera mai una certa soglia (e non è colpa del mercato)",
+    "estratto": "Non è il mercato, non sono i dipendenti: scopri il vero motivo per cui la tua PMI resta bloccata sotto una certa soglia di fatturato.",
+    "data": "2026-09-05"
+  },
+  {
+    "slug": "perche-la-tua-pubblicita-non-vende",
+    "titolo": "Il tuo prodotto è perfetto. È per questo che nessuno lo compra.",
+    "estratto": "Scopri perché anche le migliori campagne falliscono e qual è la vera domanda da fare ai clienti prima di investire un euro in più.",
+    "data": "2026-09-03"
+  },
+  {
+    "slug": "fido-bancario-affonda-azienda",
+    "titolo": "Il fido bancario non ti salva: ti toglie la spinta per risolvere il vero problema",
+    "estratto": "Il fido bancario non salva l'azienda, la anestetizza. Scopri perché chiedere credito quando serve è l'errore che blocca la crescita.",
+    "data": "2026-09-01"
+  },
+  {
+    "slug": "vera-causa-fallimenti-aziendali-non-quella-che-racconti",
+    "titolo": "La vera causa dei fallimenti aziendali non è mai quella che racconti a te stesso",
+    "estratto": "Prima che un'azienda entri in crisi, succede sempre la stessa cosa. Scopri il segnale che quasi nessun imprenditore sa riconoscere in tempo.",
+    "data": "2026-08-31"
+  },
+  {
+    "slug": "incassi-in-ritardo-problema-comunicazione-uffici",
+    "titolo": "Perché i tuoi incassi in ritardo non sono un problema di vendite (ma di silenzio)",
+    "estratto": "Se in azienda gli incassi sono sempre in affanno, il problema spesso non è chi vende ma chi non parla con chi vende. Scopri perché.",
+    "data": "2026-08-30"
+  },
+  {
+    "slug": "miglior-venditore-problema-piu-grande-azienda",
+    "titolo": "Il tuo miglior venditore potrebbe essere il problema più grande della tua azienda",
+    "estratto": "Scopri perché il collaboratore difficile che tieni per paura di perderlo sta lentamente svuotando la tua azienda. Analisi e soluzioni pratiche.",
+    "data": "2026-08-29"
+  },
+  {
+    "slug": "responsabile-vendite-segue-troppi-agenti",
+    "titolo": "Il tuo responsabile vendite segue 12 agenti? Ecco perché ne stai perdendo la metà",
+    "estratto": "Un responsabile commerciale con troppi venditori non gestisce nessuno davvero. Scopri perché «meno» produce più vendite.",
+    "data": "2026-08-28"
+  },
+  {
+    "slug": "crescita-aziendale-perche-le-idee-non-bastano",
+    "titolo": "Il vero motivo per cui la tua azienda non cresce non è la mancanza di idee (è il contrario)",
+    "estratto": "Scopri perché la tua azienda non cresce anche con ottime idee: il vero problema non è la strategia, ma chi la porta avanti ogni giorno.",
+    "data": "2026-08-27"
+  },
+  {
+    "slug": "candidato-perfetto-motivo-azienda-non-cresce",
+    "titolo": "Perché il candidato «perfetto» è il motivo per cui la tua azienda non cresce",
+    "estratto": "Il candidato perfetto non esiste e cercarlo ti costa tempo e soldi. Scopri il metodo alternativo per assumere chi puoi davvero far crescere.",
+    "data": "2026-08-26"
+  },
+  {
+    "slug": "numeri-in-calo-errore-da-evitare",
+    "titolo": "Il tuo grafico di vendite è basso? Smetti subito di cercare una spiegazione",
+    "estratto": "Perché spiegare un calo nei numeri aziendali è l'errore più costoso che un imprenditore possa fare. Scopri come leggere i dati giusti.",
+    "data": "2026-08-25"
+  },
+  {
+    "slug": "migliori-venditori-scartano-tua-azienda-prima-colloquio",
+    "titolo": "Perché i migliori venditori scartano la tua azienda prima ancora del colloquio",
+    "estratto": "Non trovi venditori validi? Forse il problema non è il candidato, ma il modo in cui la tua azienda si presenta a lui. Scoprilo qui.",
+    "data": "2026-08-24"
+  },
+  {
+    "slug": "hai-motivato-il-tuo-team-perche-i-risultati-non-arrivano",
+    "titolo": "Hai motivato il tuo team. Perché i risultati ancora non arrivano?",
+    "estratto": "Motivare i collaboratori non garantisce risultati. Scopri perché il vero lavoro del manager inizia dopo, e come applicarlo in azienda.",
+    "data": "2026-08-23"
+  },
+  {
+    "slug": "assumere-persona-sbagliata-come-smettere",
+    "titolo": "Il vero motivo per cui continui ad assumere la persona sbagliata (e come smettere)",
+    "estratto": "Perché assumere il minimo indispensabile ti costa più caro che assumere in eccesso. La logica nascosta dietro il turnover in PMI.",
+    "data": "2026-08-22"
+  },
+  {
+    "slug": "titolare-fa-tutto-azienda-problema",
+    "titolo": "Il titolare che fa tutto in azienda non è indispensabile. È il problema.",
+    "estratto": "Il titolare che presidia ogni reparto non è indispensabile: è un ostacolo. Scopri perché fare meno cose ti rende più forte in azienda.",
+    "data": "2026-08-21"
+  },
+  {
+    "slug": "difenderti-da-socio-collaboratore-tossico-errore-costoso",
+    "titolo": "Perché «difenderti» da un socio o collaboratore tossico è l'errore che ti costa più caro",
+    "estratto": "Litigare con chi ti demotiva in azienda ti costa più di quanto pensi. Scopri perché «vincere» la discussione è la mossa peggiore.",
+    "data": "2026-08-20"
+  },
+  {
+    "slug": "piu-fatturi-piu-rischi-di-fallire",
+    "titolo": "Perché più fatturi, più rischi di fallire (e nessuno te lo dice)",
+    "estratto": "Il fatturato che cresce può nascondere una crisi silenziosa. Scopri perché il vero pericolo per la tua PMI non è vendere poco, ma vendere male.",
+    "data": "2026-08-19"
+  },
+  {
+    "slug": "miglior-collaboratore-ti-sta-rovinando-azienda",
+    "titolo": "Il tuo miglior collaboratore ti sta rovinando l'azienda (e tu non te ne accorgi)",
+    "estratto": "Perché la persona più brava tecnicamente potrebbe essere il freno più grande alla crescita della tua azienda. Un'analisi controintuitiva.",
+    "data": "2026-08-18"
+  },
+  {
+    "slug": "cliente-si-allontana-colpa-di-chi-segue",
+    "titolo": "Se un cliente si allontana, la colpa (quasi sempre) è di chi lo segue: ecco perché è una buona notizia",
+    "estratto": "Quando un cliente rallenta non è lui il problema: è il tuo silenzio. Scopri l'angolo che pochi consulenti considerano.",
+    "data": "2026-08-17"
+  },
+  {
+    "slug": "fatturato-non-cala-per-il-mercato",
+    "titolo": "Il tuo fatturato non cala per il mercato. Cala per una persona sola",
+    "estratto": "Prima di incolpare la crisi, guarda chi hai lasciato entrare nella tua azienda. Un'analisi controintuitiva per imprenditori PMI.",
+    "data": "2026-08-16"
+  },
+  {
+    "slug": "prodotto-piu-venduto-sta-rovinando",
+    "titolo": "Il tuo prodotto più venduto potrebbe essere quello che ti sta rovinando",
+    "estratto": "Il tuo prodotto «top» potrebbe essere quello che ti sta svuotando le tasche. Scopri perché il fatturato più alto non è il margine più alto.",
+    "data": "2026-08-15"
+  },
+  {
+    "slug": "pagarti-meno-frena-crescita-azienda",
+    "titolo": "Perché pagarti meno (e trattenere gli utili) sta frenando la crescita della tua azienda",
+    "estratto": "Scopri perché tenere lo stipendio basso per prudenza riduce fatturato e crescita. Un principio controintuitivo che cambia la gestione aziendale.",
+    "data": "2026-08-14"
+  },
+  {
+    "slug": "perche-tagliarti-lo-stipendio-e-pericoloso",
+    "titolo": "Perché tagliarti lo stipendio è la decisione più pericolosa che puoi prendere per la tua azienda",
+    "estratto": "Ridurre il proprio stipendio non salva l'azienda, la affossa. Scopri il meccanismo controintuitivo che blocca la crescita delle PMI italiane.",
+    "data": "2026-08-13"
+  },
+  {
+    "slug": "dipendente-piu-bravo-blocca-crescita-azienda",
+    "titolo": "Il tuo dipendente più bravo potrebbe essere il motivo per cui la tua azienda non cresce",
+    "estratto": "Non è sempre lo scarso rendimento a far affondare una PMI. A volte è chi lavora troppo bene da solo. Scopri perché e cosa fare.",
+    "data": "2026-08-12"
+  },
+  {
+    "slug": "perche-pagarti-meno-non-salva-azienda",
+    "titolo": "Perché pagarti meno non salva la tua azienda (e spesso la affossa)",
+    "estratto": "Un'idea controintuitiva sulla gestione finanziaria in azienda: perché tagliare i compensi non ti salva, ma ti affossa. Scopri il meccanismo nascosto.",
+    "data": "2026-08-11"
+  },
+  {
+    "slug": "perche-tagliarti-stipendio-soffoca-azienda",
+    "titolo": "Perché tagliarti lo stipendio sta soffocando la tua azienda",
+    "estratto": "Tagliare il tuo stipendio per salvare i conti è l'errore che blocca la crescita. Scopri perché il principio opposto funziona davvero.",
+    "data": "2026-08-10"
+  },
+  {
+    "slug": "pagarti-poco-rovina-azienda",
+    "titolo": "Perché pagarti poco sta rovinando la tua azienda (non il contrario)",
+    "estratto": "Uno stipendio troppo basso non è prudenza: è la ragione per cui la tua azienda guadagna meno di quanto potrebbe. Scopri il meccanismo.",
+    "data": "2026-08-09"
+  },
+  {
+    "slug": "perche-tagliarti-stipendio-rallenta-azienda",
+    "titolo": "Perché tagliarti lo stipendio sta rallentando la tua azienda (e non il contrario)",
+    "estratto": "Uno stipendio basso non protegge l'azienda: la affama. Scopri il paradosso del compenso che ogni imprenditore dovrebbe conoscere.",
+    "data": "2026-08-08"
+  },
+  {
+    "slug": "stipendio-imprenditore-basso-soffoca-azienda",
+    "titolo": "Perché il tuo stipendio troppo basso sta soffocando la tua azienda",
+    "estratto": "Un basso stipendio all'imprenditore non è prudenza: è la causa nascosta di fatturati stagnanti. Scopri perché e cosa fare.",
+    "data": "2026-08-07"
+  },
+  {
+    "slug": "tagliare-stipendio-imprenditore-fa-guadagnare-meno",
+    "titolo": "Perché tagliare il tuo stipendio da imprenditore può far guadagnare meno alla tua azienda",
+    "estratto": "Sembra un controsenso: ridurre il proprio stipendio per risparmiare fa guadagnare meno all'azienda, non di più. Ecco perché.",
+    "data": "2026-08-06"
+  },
+  {
+    "slug": "pagarti-di-piu-fa-crescere-azienda",
+    "titolo": "Ti sei tagliato lo stipendio per far respirare l'azienda? Probabilmente l'hai soffocata di più",
+    "estratto": "Scopri perché ridurre il tuo stipendio da imprenditore può bloccare la crescita dell'azienda. Un principio controintuitivo che cambia tutto.",
+    "data": "2026-08-05"
+  },
+  {
+    "slug": "tagliare-stipendio-decisione-pericolosa-anno",
+    "titolo": "Perché tagliare il tuo stipendio potrebbe essere la decisione più pericolosa che prendi quest'anno",
+    "estratto": "Un'idea controintuitiva sulla gestione finanziaria in PMI: tagliare i propri compensi non salva l'azienda, spesso la affossa. Scopri perché.",
+    "data": "2026-08-04"
+  },
+  {
+    "slug": "perche-pagarti-di-piu-fa-crescere-azienda",
+    "titolo": "Perché tenerti uno stipendio basso sta silenziosamente frenando la tua azienda",
+    "estratto": "Meno ti paghi, meno l'azienda cresce. Scopri il meccanismo controintuitivo che frena la crescita di molte PMI italiane.",
+    "data": "2026-08-03"
+  },
+  {
+    "slug": "cliente-perfetto-rischio-portafoglio-clienti",
+    "titolo": "Il cliente perfetto che ti sta silenziosamente rovinando l'azienda",
+    "estratto": "Concentrarsi solo sui clienti belli ti espone piu di quanto pensi. Ecco come classificare davvero il tuo portafoglio clienti.",
+    "data": "2026-08-02"
+  },
+  {
+    "slug": "conto-in-banca-pieno-che-ti-sta-mentendo",
+    "titolo": "Il conto in banca pieno che ti sta mentendo",
+    "estratto": "Scopri perché avere il conto in banca pieno può nascondere un'azienda in perdita. Un caso concreto per capire dove guardare davvero.",
+    "data": "2026-08-01"
+  },
+  {
+    "slug": "perche-continui-cambiare-venditori-fatturato-non-cambia",
+    "titolo": "Perché continui a cambiare venditori e il fatturato non cambia mai",
+    "estratto": "Perché la tua rete vendita non decolla non dipende da chi assumi, ma da una domanda che probabilmente non ti sei mai fatto.",
+    "data": "2026-07-31"
+  },
+  {
+    "slug": "venditore-top-bomba-orologeria-azienda",
+    "titolo": "Il tuo venditore top potrebbe essere la bomba a orologeria della tua azienda",
+    "estratto": "Chi vende di più a volte è la persona più pericolosa per la tua azienda. Scopri perché i risultati non bastano a fidarsi di qualcuno.",
+    "data": "2026-07-30"
+  },
+  {
+    "slug": "dipendente-migliore-piu-pericoloso-azienda",
+    "titolo": "Il tuo dipendente migliore potrebbe essere il più pericoloso che hai",
+    "estratto": "Non è l'incompetenza a distruggere le PMI, ma la fedeltà mal riposta verso chi produce risultati e demotivazione insieme.",
+    "data": "2026-07-29"
+  },
+  {
+    "slug": "cliente-silenzioso-problema-piu-grande",
+    "titolo": "Se il tuo cliente non si lamenta mai, hai un problema più grande di quanto pensi",
+    "estratto": "Il silenzio di un cliente non è disinteresse: è un segnale che stai ignorando. Scopri come leggerlo prima che sia tardi.",
+    "data": "2026-07-26"
+  },
+  {
+    "slug": "perche-la-tua-azienda-non-cresce",
+    "titolo": "Il vero motivo per cui la tua azienda si è bloccata (e non è il mercato)",
+    "estratto": "Non è la crisi, non è la concorrenza. Scopri l'unica variabile che decide se la tua azienda cresce o si blocca, e nessuno te l'ha mai spiegata così.",
+    "data": "2026-07-25"
+  },
+  {
+    "slug": "prodotto-piu-venduto-ti-sta-rovinando",
+    "titolo": "Il tuo prodotto più venduto potrebbe essere quello che ti sta rovinando (e nessuno se ne accorge)",
+    "estratto": "Scopri perché il prodotto più venduto della tua azienda potrebbe essere quello che ti sta svuotando le tasche. Un metodo per capirlo davvero.",
+    "data": "2026-07-24"
+  },
+  {
+    "slug": "fido-bancario-che-ti-salva-crisi-non-risolvi",
+    "titolo": "Il fido che ti salva oggi è la crisi che non risolvi domani",
+    "estratto": "Il fido bancario sembra una soluzione, ma spesso nasconde il vero problema della tua azienda. Scopri perché e cosa fare prima di chiederne uno.",
+    "data": "2026-07-23"
+  },
+  {
+    "slug": "tagliato-stipendio-salvare-azienda-errore",
+    "titolo": "Ti sei tagliato lo stipendio per salvare l'azienda? Probabilmente l'hai appena affondata",
+    "estratto": "Scopri perché ridurre il tuo stipendio da imprenditore non salva l'azienda: rischia di affossarla. Un principio controintuitivo spiegato bene.",
+    "data": "2026-07-22"
+  },
+  {
+    "slug": "perche-i-tuoi-clienti-migliori-ti-stanno-rovinando",
+    "titolo": "Perché i tuoi clienti migliori ti stanno rovinando (e nessuno te lo dice)",
+    "estratto": "Scopri perché coccolare i clienti più grandi è l'errore strategico che sta silenziosamente strozzando la tua PMI. Un metodo diverso per crescere.",
+    "data": "2026-07-21"
+  },
+  {
+    "slug": "azienda-sana-sulla-carta-vicina-al-collasso",
+    "titolo": "Perché la tua azienda più 'sana' sulla carta potrebbe essere quella più vicina al collasso",
+    "estratto": "Un'azienda in utile può essere più fragile di una in perdita apparente. Scopri perché i numeri belli a volte nascondono il vero rischio.",
+    "data": "2026-07-20"
+  },
+  {
+    "slug": "responsabili-non-pronti-vero-motivo",
+    "titolo": "Il vero motivo per cui i tuoi responsabili non sono mai pronti (e non è quello che pensi)",
+    "estratto": "Non è colpa loro. Scopri perché il vero blocco alla crescita della tua azienda sei tu, e come uscirne senza sensi di colpa.",
+    "data": "2026-07-19"
+  },
+  {
+    "slug": "smetti-cercare-candidato-perfetto-ti-sta-costando",
+    "titolo": "Smetti di Cercare il Candidato Perfetto: Ti Sta Costando Più di Quanto Pensi",
+    "estratto": "Cerchi il candidato perfetto? Scopri perché questa strategia blocca la crescita della tua azienda e cosa fare invece.",
+    "data": "2026-07-18"
+  },
+  {
+    "slug": "dipendente-piu-bravo-potrebbe-farti-piu-male",
+    "titolo": "Perché il tuo dipendente più bravo potrebbe essere quello che ti farà più male",
+    "estratto": "Scopri perché il collaboratore più bravo e motivato può essere il più pericoloso. Un test psicoattitudinale rivela ciò che i KPI non vedono.",
+    "data": "2026-07-17"
+  },
+  {
+    "slug": "cliente-non-sparito-hai-smesso-cercarlo",
+    "titolo": "Il tuo cliente non è sparito. Hai smesso di cercarlo tu per primo",
+    "estratto": "Perché un cliente silenzioso non è un cliente perso: la sequenza corretta per recuperarlo prima che scelga un altro fornitore.",
+    "data": "2026-07-16"
+  },
+  {
+    "slug": "cliente-che-non-si-lamenta-rischio",
+    "titolo": "Il vero pericolo non è il cliente che si lamenta. È quello che dice «va tutto bene»",
+    "estratto": "Perché il silenzio dei clienti è più pericoloso delle lamentele. Scopri il segnale che la maggior parte degli imprenditori ignora.",
+    "data": "2026-07-15"
+  },
+  {
+    "slug": "miglior-venditore-rovina-azienda",
+    "titolo": "Perché il tuo miglior venditore ti sta rovinando l'azienda (e tu non te ne accorgi)",
+    "estratto": "Non è sempre il collaboratore scarso a fermare la crescita. Scopri perché chi produce di più a volte costa più caro di chi produce meno.",
+    "data": "2026-07-15"
+  },
+  {
+    "slug": "problema-persone-azienda-non-cresce",
+    "titolo": "Il tuo bilancio non ha un problema di mercato. Ha un problema di persone specifiche",
+    "estratto": "Non è il mercato, non sei tu: c'è una persona precisa che sta drenando i risultati della tua azienda. Scopri come riconoscerla.",
+    "data": "2026-07-15"
+  },
+  {
+    "slug": "socio-non-tradisce-ti-prosciuga",
+    "titolo": "Non è il mercato che ti sta affondando. È qualcuno seduto vicino a te",
+    "estratto": "Non è il mercato a bloccare la tua azienda. È una persona vicina che ti drena energia ogni giorno. Scopri come riconoscerla e reagire.",
+    "data": "2026-07-14"
+  },
+  {
+    "slug": "servizio-piu-venduto-fa-guadagnare-meno",
+    "titolo": "Il servizio che vendi di più è (quasi sempre) quello che ti fa guadagnare meno",
+    "estratto": "Il servizio che vendi di più spesso è quello che ti fa guadagnare meno. Scopri perché e come calcolare la vera redditività della tua azienda.",
+    "data": "2026-07-13"
+  },
+  {
+    "slug": "prodotto-piu-venduto-potrebbe-rovinarti",
+    "titolo": "Il tuo prodotto più venduto potrebbe essere quello che ti sta rovinando",
+    "estratto": "Scopri perché il prodotto che vendi di più a volte è quello che ti sta svuotando le tasche. Guida pratica al vero calcolo del guadagno.",
+    "data": "2026-07-12"
+  },
+  {
+    "slug": "licenziare-troppo-poco-costa-piu-di-quanto-pensi",
+    "titolo": "Perché licenziare troppo poco ti sta costando più di quanto pensi",
+    "estratto": "Non è il turnover a distruggere le PMI, ma il contrario: tenere le persone sbagliate. Scopri perché e come riconoscerle prima che sia tardi.",
+    "data": "2026-07-11"
+  },
+  {
+    "slug": "soldi-in-banca-nascondono-verita-azienda",
+    "titolo": "Se hai tanti soldi in banca, forse è il momento di preoccuparti",
+    "estratto": "Un'azienda può avere tanti soldi in banca e stare fallendo. Scopri il paradosso che inganna migliaia di imprenditori ogni mese.",
+    "data": "2026-07-11"
+  },
+  {
+    "slug": "perche-i-tuoi-conti-in-ordine-ti-stanno-rovinando",
+    "titolo": "Perché i tuoi conti in ordine ti stanno rovinando",
+    "estratto": "Un'azienda può avere utili record e fallire lo stesso mese dopo. Scopri il paradosso finanziario che pochi imprenditori vedono in tempo.",
+    "data": "2026-07-09"
+  },
+  {
+    "slug": "persona-sbagliata-svuota-i-conti",
+    "titolo": "Hai una persona sbagliata in azienda e la stai pagando molto più del suo stipendio",
+    "estratto": "Una persona sbagliata in un ruolo chiave costa più di uno stipendio: costa fatturato, energia e le persone migliori. Ecco il Costo della Non Qualità.",
+    "data": "2026-07-02"
+  }
+]

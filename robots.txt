@@ -3,4 +3,4 @@ Allow: /
 Disallow: /note-legali.html
 Disallow: /privacy.html
 
-Sitemap: https://www.nicolomolfetta.it/sitemap.xml
+Sitemap: https://nicolomolfetta.it/sitemap.xml
