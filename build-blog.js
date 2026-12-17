@@ -1,14 +1,37 @@
 // build-blog.js
-// Genera blog/articles.json leggendo gli articoli presenti nella cartella blog/.
-// Gira su Netlify ad ogni deploy. Make non deve più toccare articles.json.
+// Gira su Netlify ad ogni deploy (e si può lanciare in locale con: node build-blog.js).
+// 1. Legge gli articoli in blog/ e genera blog/articles.json
+// 2. Sistema la SEO di ogni articolo (canonical, schema, autore, link "Leggi anche")
+// 3. Scrive l'elenco degli articoli direttamente nell'HTML di blog/index.html
+// 4. Genera sitemap.xml
+// Tutto è idempotente: rilanciarlo non duplica niente (i blocchi automatici stanno tra marcatori).
 
 const fs = require('fs');
 const path = require('path');
 
+// Dominio unico del sito: SENZA www (www fa redirect qui).
+const SITE = 'https://nicolomolfetta.it';
+
 const BLOG_DIR = path.join(__dirname, 'blog');
 const OUT = path.join(BLOG_DIR, 'articles.json');
 
+const PERSONA = {
+  '@type': 'Person',
+  '@id': SITE + '/#nicolo',
+  name: 'Nicolò Molfetta',
+  url: SITE + '/',
+  jobTitle: 'Analista aziendale',
+  worksFor: { '@id': SITE + '/#studio' },
+  sameAs: [
+    'https://www.linkedin.com/in/nicol%C3%B2-molfetta',
+    'https://www.instagram.com/re.motivazione/',
+    'https://www.facebook.com/remotivazione/'
+  ]
+};
+
 const ESC = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const escHtml = s => String(s)
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // decodifica le entità HTML più comuni
 function decode(s) {
@@ -45,6 +68,11 @@ function humanize(slug) {
   return slug.replace(/-/g, ' ').replace(/^\w/, c => c.toUpperCase());
 }
 
+// Toglie un blocco automatico già inserito (per poterlo reinserire aggiornato)
+function togliBlocco(html, nome) {
+  return html.replace(new RegExp('\\s*<!-- SEO:' + nome + ' -->[\\s\\S]*?<!-- /SEO:' + nome + ' -->', 'g'), '');
+}
+
 const files = fs.readdirSync(BLOG_DIR)
   .filter(f => f.toLowerCase().endsWith('.html') && f.replace(/\s/g, '').toLowerCase() !== 'index.html');
 
@@ -67,25 +95,168 @@ for (const f of files) {
   const estratto = meta(html, 'name', 'description') || meta(html, 'property', 'og:description') || '';
 
   let data = meta(html, 'property', 'article:published_time');
+  let dataMancante = false;
   if (!data) {
     data = fs.statSync(path.join(BLOG_DIR, f)).mtime.toISOString().slice(0, 10);
-    console.warn('⚠️  "' + f + '" senza tag data → uso la data del file (' + data + '). Aggiungi il tag article:published_time.');
+    console.warn('⚠️  "' + f + '" senza tag data → uso la data del file (' + data + ') e la scrivo nell\'articolo.');
+    dataMancante = true;
     warnings++;
   }
   data = data.slice(0, 10);
 
-  articoli.push({ slug, titolo, estratto, data });
+  const catM = html.match(/class="art-ey">([^<]*)</);
+  const categoria = catM ? catM[1].trim() : 'Strategia';
+
+  const imgM = html.match(/<img[^>]*\bsrc=['"]([^'"]+)['"]/i);
+  const immagine = imgM ? (imgM[1].startsWith('http') ? imgM[1] : SITE + imgM[1]) : '';
+
+  articoli.push({ slug, titolo, estratto, data, categoria, immagine, dataMancante });
 }
 
 articoli.sort((a, b) => new Date(b.data) - new Date(a.data));
-fs.writeFileSync(OUT, JSON.stringify(articoli, null, 2), 'utf8');
+
+// articles.json resta come prima (slug, titolo, estratto, data)
+fs.writeFileSync(OUT, JSON.stringify(articoli.map(({ slug, titolo, estratto, data }) => ({ slug, titolo, estratto, data })), null, 2), 'utf8');
+
+// ---- SEO DEGLI ARTICOLI ----
+
+// "Leggi anche": 3 articoli della stessa categoria, scelti a rotazione
+// così ogni articolo riceve link da altri articoli (nessuno resta orfano).
+function correlati(a) {
+  const stessa = articoli.filter(x => x.categoria === a.categoria);
+  const i = stessa.indexOf(a);
+  const scelti = [];
+  for (const off of [1, 2, -1, 3, -2]) {
+    const x = stessa[(i + off + stessa.length) % stessa.length];
+    if (x && x !== a && !scelti.includes(x)) scelti.push(x);
+    if (scelti.length === 3) break;
+  }
+  for (const x of articoli) {               // categoria piccola: completo con i più recenti
+    if (scelti.length === 3) break;
+    if (x !== a && !scelti.includes(x)) scelti.push(x);
+  }
+  return scelti;
+}
+
+const CSS_CORRELATI = '<style>.seo-correlati{margin:48px 0 8px;padding:28px 0 0;border-top:1px solid var(--line,#ddd)}' +
+  '.seo-correlati h2{font-size:1.15rem;margin:0 0 14px}.seo-correlati ul{list-style:none;margin:0;padding:0}' +
+  '.seo-correlati li{margin:0 0 10px}.seo-correlati a{color:inherit;text-decoration:underline;text-underline-offset:3px}' +
+  '.seo-test{margin:24px 0 8px;padding:18px 20px;border-radius:12px;background:rgba(201,140,60,.12)}' +
+  '.seo-test a{font-weight:600;color:var(--amber,#b8732e)}</style>';
+
+for (const a of articoli) {
+  const file = path.join(BLOG_DIR, a.slug + '.html');
+  let html = fs.readFileSync(file, 'utf8');
+  const url = SITE + '/blog/' + a.slug + '.html';
+
+  // 1. virgolette doppie generate da Make: content=""2026-08-06"" → content="2026-08-06"
+  html = html.replace(/content=""([^"]*)""/g, 'content="$1"');
+
+  // 2. data mancante: la scrivo una volta, così non cambia a ogni deploy
+  if (a.dataMancante) {
+    html = html.replace(/<\/head>/i, '<meta property="article:published_time" content="' + a.data + '">\n</head>');
+  }
+
+  // 3. via canonical/og:url vecchi (anche con www) e blocchi automatici precedenti
+  html = html.replace(/\s*<link[^>]*rel=["']canonical["'][^>]*>/gi, '');
+  html = html.replace(/\s*<meta[^>]*property=["']og:url["'][^>]*>/gi, '');
+  html = togliBlocco(html, 'HEAD');
+  html = togliBlocco(html, 'CORRELATI');
+
+  // 4. blocco nel <head>: canonical, autore, og, schema
+  const schema = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      Object.assign({
+        '@type': 'BlogPosting',
+        '@id': url + '#articolo',
+        headline: a.titolo.slice(0, 110),
+        description: a.estratto,
+        datePublished: a.data,
+        dateModified: a.data,
+        inLanguage: 'it-IT',
+        articleSection: a.categoria,
+        mainEntityOfPage: url,
+        author: { '@id': PERSONA['@id'] },
+        publisher: { '@id': PERSONA['@id'] }
+      }, a.immagine ? { image: [a.immagine] } : {}),
+      PERSONA,
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: SITE + '/blog/' },
+          { '@type': 'ListItem', position: 3, name: a.titolo, item: url }
+        ]
+      }
+    ]
+  };
+  const head = '\n<!-- SEO:HEAD -->\n' +
+    '<link rel="canonical" href="' + url + '">\n' +
+    '<meta name="author" content="Nicolò Molfetta">\n' +
+    '<meta property="og:url" content="' + url + '">\n' +
+    (a.immagine && !/property=["']og:image["']/i.test(html) ? '<meta property="og:image" content="' + a.immagine + '">\n' : '') +
+    '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>\n' +
+    CSS_CORRELATI + '\n' +
+    '<!-- /SEO:HEAD -->\n';
+  html = html.replace(/<\/head>/i, head + '</head>');
+
+  // 5. firma: OSM una volta in home, non in ogni articolo; il nome porta alla home
+  html = html.replace(/<p class="art-meta">Di Nicolò Molfetta · Analista Aziendale OSM<\/p>/,
+    '<p class="art-meta">Di <a href="/" style="color:inherit">Nicolò Molfetta</a> · Analista aziendale</p>');
+
+  // 6. immagini senza alt
+  let n = 0;
+  html = html.replace(/<img(?![^>]*\balt=)([^>]*)>/gi, (m, attrs) =>
+    '<img alt="' + escHtml(a.titolo) + ' — immagine ' + (++n) + '" loading="lazy"' + attrs + '>');
+
+  // 7. "Leggi anche" (+ test gratuito negli articoli sulle persone) prima del box finale
+  const lista = correlati(a).map(x =>
+    '<li><a href="/blog/' + x.slug + '.html">' + escHtml(x.titolo) + '</a></li>').join('');
+  const test = a.categoria === 'Persone'
+    ? '<p class="seo-test">Hai un collaboratore che non rende e non sai se il problema è lui o il sistema? ' +
+      '<a href="/test-collaboratore/">Fai il test gratuito: 10 domande, 2 minuti</a>.</p>'
+    : '';
+  const blocco = '\n<!-- SEO:CORRELATI -->\n' + test +
+    '<nav class="seo-correlati" aria-label="Articoli correlati"><h2>Leggi anche</h2><ul>' + lista + '</ul></nav>\n' +
+    '<!-- /SEO:CORRELATI -->\n';
+  if (html.includes('<div class="cta-box">')) html = html.replace('<div class="cta-box">', blocco + '<div class="cta-box">');
+  else html = html.replace('</article>', blocco + '</article>');
+
+  fs.writeFileSync(file, html, 'utf8');
+}
+console.log('✅ SEO applicata a ' + articoli.length + ' articoli');
+
+// ---- ELENCO STATICO IN blog/index.html ----
+// I link stanno nell'HTML (Google li legge senza eseguire JavaScript).
+const INDEX = path.join(BLOG_DIR, 'index.html');
+if (fs.existsSync(INDEX)) {
+  let idx = fs.readFileSync(INDEX, 'utf8');
+  const fmt = d => new Date(d).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const cards = articoli.map(a =>
+    '      <a class="card" href="' + a.slug + '.html">\n' +
+    '        <span class="card-date">' + fmt(a.data) + '</span>\n' +
+    '        <h2>' + escHtml(a.titolo) + '</h2>\n' +
+    '        <p>' + escHtml(a.estratto) + '</p>\n' +
+    '        <span class="card-more">Leggi l\'articolo →</span>\n' +
+    '      </a>').join('\n');
+  const re = /(<div class="grid" id="lista">)[\s\S]*?(<!-- \/LISTA -->|<p class="empty">Caricamento articoli…<\/p>)\s*(<\/div>)/;
+  if (re.test(idx)) {
+    idx = idx.replace(re, '$1\n' + cards + '\n    <!-- /LISTA -->\n    $3');
+    fs.writeFileSync(INDEX, idx, 'utf8');
+    console.log('✅ blog/index.html: elenco statico di ' + articoli.length + ' articoli');
+  } else {
+    console.warn('⚠️  blog/index.html: contenitore #lista non trovato, elenco non aggiornato');
+    warnings++;
+  }
+}
 
 // ---- SITEMAP ----
-const SITE = 'https://www.nicolomolfetta.it';
 const oggi = new Date().toISOString().slice(0, 10);
 const urls = [
   { loc: SITE + '/', lastmod: oggi, priority: '1.0' },
   { loc: SITE + '/blog/', lastmod: articoli[0] ? articoli[0].data : oggi, priority: '0.8' },
+  { loc: SITE + '/test-collaboratore/', lastmod: oggi, priority: '0.8' },
   ...articoli.map(a => ({ loc: SITE + '/blog/' + a.slug + '.html', lastmod: a.data, priority: '0.7' }))
 ];
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
@@ -96,4 +267,4 @@ fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), xml, 'utf8');
 console.log('✅ sitemap.xml generata — ' + urls.length + ' URL');
 
 console.log('\n✅ articles.json generato — ' + articoli.length + ' articoli' + (warnings ? ' (' + warnings + ' avvisi)' : ''));
-articoli.forEach(a => console.log('   • ' + a.data + '  ' + a.slug));
+articoli.forEach(a => console.log('   • ' + a.data + '  [' + a.categoria + ']  ' + a.slug));

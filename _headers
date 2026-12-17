@@ -1,0 +1,6 @@
+# Le immagini dei caroselli social restano raggiungibili (servono per pubblicare),
+# ma Google non le indicizza.
+/ig/*
+  X-Robots-Tag: noindex
+/linkedin/*
+  X-Robots-Tag: noindex
