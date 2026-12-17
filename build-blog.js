@@ -21,6 +21,7 @@ const PERSONA = {
   name: 'Nicolò Molfetta',
   url: SITE + '/',
   jobTitle: 'Analista aziendale',
+  image: SITE + '/nicolo-molfetta.jpg',
   worksFor: { '@id': SITE + '/#studio' },
   sameAs: [
     'https://www.linkedin.com/in/nicol%C3%B2-molfetta',
@@ -195,7 +196,7 @@ for (const a of articoli) {
     '<link rel="canonical" href="' + url + '">\n' +
     '<meta name="author" content="Nicolò Molfetta">\n' +
     '<meta property="og:url" content="' + url + '">\n' +
-    (a.immagine && !/property=["']og:image["']/i.test(html) ? '<meta property="og:image" content="' + a.immagine + '">\n' : '') +
+    (!/property=["']og:image["']/i.test(html) ? '<meta property="og:image" content="' + (a.immagine || SITE + '/anteprima.jpg') + '">\n' : '') +
     '<script type="application/ld+json">' + JSON.stringify(schema) + '</script>\n' +
     CSS_CORRELATI + '\n' +
     '<!-- /SEO:HEAD -->\n';
