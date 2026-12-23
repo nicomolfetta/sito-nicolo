@@ -132,6 +132,20 @@ const ANCORE_PILASTRO = [
   'perché l\'azienda non deve dipendere dal titolare'
 ];
 
+// Pagine servizio: gli articoli di una categoria linkano il servizio corrispondente.
+const SERVIZI = {
+  Numeri: {
+    url: '/controllo-di-gestione-pmi/',
+    ancore: [
+      'come lavoro sul controllo di gestione nelle PMI',
+      'il servizio di controllo di gestione',
+      'mettere sotto controllo margini e cassa',
+      'un controllo di gestione semplice, mese per mese',
+      'cosa fa un consulente di controllo di gestione'
+    ]
+  }
+};
+
 // "Leggi anche": 3 articoli della stessa categoria, scelti a rotazione
 // così ogni articolo riceve link da altri articoli (nessuno resta orfano).
 function correlati(a) {
@@ -232,7 +246,12 @@ for (const a of articoli) {
   const iPil = articoli.indexOf(a) % ANCORE_PILASTRO.length;
   const pil = a.slug === PILASTRO ? '' :
     '<p class="seo-test">Il punto da cui parte tutto: <a href="/blog/' + PILASTRO + '.html">' + ANCORE_PILASTRO[iPil] + '</a>.</p>';
-  const blocco = '\n<!-- SEO:CORRELATI -->\n' + pil + test +
+  const srv = SERVIZI[a.categoria];
+  const iSrv = articoli.filter(x => x.categoria === a.categoria).indexOf(a);
+  const servizio = srv
+    ? '<p class="seo-test">Vuoi farlo nella tua azienda? <a href="' + srv.url + '">' + srv.ancore[iSrv % srv.ancore.length] + '</a>.</p>'
+    : '';
+  const blocco = '\n<!-- SEO:CORRELATI -->\n' + servizio + pil + test +
     '<nav class="seo-correlati" aria-label="Articoli correlati"><h2>Leggi anche</h2><ul>' + lista + '</ul></nav>\n' +
     '<!-- /SEO:CORRELATI -->\n';
   if (html.includes('<div class="cta-box">')) html = html.replace('<div class="cta-box">', blocco + '<div class="cta-box">');
@@ -271,6 +290,7 @@ const oggi = new Date().toISOString().slice(0, 10);
 const urls = [
   { loc: SITE + '/', lastmod: oggi, priority: '1.0' },
   { loc: SITE + '/blog/', lastmod: articoli[0] ? articoli[0].data : oggi, priority: '0.8' },
+  { loc: SITE + '/controllo-di-gestione-pmi/', lastmod: '2026-12-23', priority: '0.9' },
   { loc: SITE + '/test-collaboratore/', lastmod: oggi, priority: '0.8' },
   ...articoli.map(a => ({ loc: SITE + '/blog/' + a.slug + '.html', lastmod: a.modificato, priority: '0.7' }))
 ];
