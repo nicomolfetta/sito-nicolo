@@ -228,7 +228,7 @@ for (const a of articoli) {
     '<!-- /SEO:HEAD -->\n';
   html = html.replace(/<\/head>/i, head + '</head>');
 
-  // 5. firma: OSM una volta in home, non in ogni articolo; il nome porta alla home
+  // 5. firma: il nome porta alla home
   html = html.replace(/<p class="art-meta">Di Nicolò Molfetta · Analista Aziendale OSM<\/p>/,
     '<p class="art-meta">Di <a href="/" style="color:inherit">Nicolò Molfetta</a> · Analista aziendale</p>');
 
@@ -236,6 +236,9 @@ for (const a of articoli) {
   if (!html.includes('#preferenze-cookie')) {
     html = html.replace(/(<a href="\/?note-legali(?:\.html)?"[^>]*>[^<]*<\/a>)(?![\s\S]*note-legali)/, '$1 · <a href="#preferenze-cookie">Preferenze cookie</a>');
   }
+
+  // footer: OSM non è il marchio del sito
+  html = html.replace(/Analista Aziendale OSM/g, 'Analista aziendale');
 
   // 6. immagini senza alt
   let n = 0;

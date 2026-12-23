@@ -9,9 +9,8 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/caratteri/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/caratteri/caratteri.css">
 <style>
 :root{--ink:#1a1613;--ink-soft:#3a332d;--ink-muted:#6b5f57;--cream:#f6f0e6;--cream-deep:#ede4d3;--amber:#c2541d;--amber-deep:#9d3f12;--serif:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',sans-serif;--line:rgba(26,22,19,.1)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -96,9 +95,6 @@ footer a:hover{color:var(--amber)}
   <strong>Dove finiscono:</strong> il modulo è gestito da Netlify Inc., che riceve e conserva gli invii per mio conto, compreso l'indirizzo IP.<br>
   <strong>Risultato automatico:</strong> il risultato è calcolato in automatico dalle risposte. È un'indicazione orientativa e non produce effetti giuridici su di te o sul collaboratore.</p>
 
-  <h3>2.4 Google Fonts</h3>
-  <p>Questo sito utilizza Google Fonts, un servizio di distribuzione di caratteri tipografici fornito da Google LLC (con sede negli Stati Uniti). Quando la pagina si carica, il browser dell'utente scarica i font direttamente dai server di Google, trasmettendo automaticamente l'indirizzo IP dell'utente a Google. Google LLC è certificata nell'ambito del Data Privacy Framework UE-USA, garantendo un livello di protezione adeguato ai sensi dell'art. 45 GDPR.</p>
-  <p>Informativa privacy di Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
 
   <!-- TERZI -->
   <h2>3. Soggetti terzi coinvolti</h2>
@@ -106,7 +102,7 @@ footer a:hover{color:var(--amber)}
     <thead><tr><th>Fornitore</th><th>Servizio</th><th>Paese</th><th>Privacy</th></tr></thead>
     <tbody>
       <tr><td><strong>Netlify Inc.</strong></td><td>Hosting del sito e modulo del test</td><td>USA (DPF)</td><td><a href="https://www.netlify.com/privacy/" target="_blank">netlify.com/privacy</a></td></tr>
-      <tr><td><strong>Google LLC</strong></td><td>Google Fonts; Google Analytics (solo con consenso)</td><td>USA (DPF)</td><td><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></td></tr>
+      <tr><td><strong>Google LLC</strong></td><td>Google Analytics (solo con consenso)</td><td>USA (DPF)</td><td><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></td></tr>
       <tr><td><strong>Meta / WhatsApp</strong></td><td>Messaggistica (solo se avviata dall'utente)</td><td>Irlanda/USA</td><td><a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank">whatsapp.com/legal</a></td></tr>
     </tbody>
   </table>
@@ -121,7 +117,7 @@ footer a:hover{color:var(--amber)}
     <thead><tr><th>Nome</th><th>Tipo</th><th>Finalità</th><th>Durata</th></tr></thead>
     <tbody>
       <tr><td><code>scelta_cookie</code></td><td><span class="tag tag-green">Tecnico</span></td><td>Ricorda la tua scelta, per non riproporre il banner a ogni visita (memoria del browser, non è inviato a nessuno)</td><td>6 mesi</td></tr>
-      <tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Statistico, Google (solo con consenso)</td><td>Contare le visite, le pagine viste e i clic su WhatsApp</td><td>Fino a 2 anni</td></tr>
+      <tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Statistico, Google (solo con consenso)</td><td>Contare visite, pagine viste, scorrimento, clic e tappe del test (mai nome o numero di telefono)</td><td>Fino a 2 anni</td></tr>
     </tbody>
   </table>
   <p>Il sito non usa cookie di profilazione o pubblicitari.</p>

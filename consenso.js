@@ -1,8 +1,7 @@
 // Banner cookie + Google Analytics 4.
 // Analytics NON viene caricato finché il visitatore non clicca "Accetta".
-// Per attivarlo: sostituire GA_ID con l'ID di misurazione (G-...).
 (function () {
-  var GA_ID = 'G-DA-INSERIRE';
+  var GA_ID = 'G-EBWRHL74K1';
   var CHIAVE = 'scelta_cookie';
   var SEI_MESI = 183 * 24 * 60 * 60 * 1000; // il Garante: non richiedere prima di 6 mesi
   var gaValido = /^G-[A-Z0-9]{6,}$/.test(GA_ID);
