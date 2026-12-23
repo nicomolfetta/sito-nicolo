@@ -48,6 +48,7 @@ footer a{color:rgba(246,240,230,.4);text-decoration:none}
 footer a:hover{color:var(--amber)}
 @media(max-width:640px){table{display:block;overflow-x:auto}}
 </style>
+<script src="/consenso.js" defer></script>
 </head>
 <body>
 <nav>
@@ -76,7 +77,7 @@ footer a:hover{color:var(--amber)}
 
   <h3>2.1 Dati di navigazione</h3>
   <p>I sistemi informatici e le procedure software che gestiscono il sito acquisiscono automaticamente alcuni dati la cui trasmissione è implicita nell'utilizzo dei protocolli di comunicazione Internet. Si tratta di informazioni non raccolte per essere associate a interessati identificati, ma che per loro stessa natura potrebbero, tramite elaborazioni e associazioni con dati detenuti da terzi, permettere di identificare gli utenti.</p>
-  <p>In questa categoria rientrano: indirizzi IP, tipo di browser, sistema operativo, nome di dominio del sito dal quale si è effettuato l'accesso, durata della visita e pagine visitate. Questi dati servono solo a far funzionare il sito e a proteggerlo. Non li uso per fare statistiche sui visitatori. I dati potrebbero essere utilizzati per l'accertamento di responsabilità in caso di ipotetici reati informatici.</p>
+  <p>In questa categoria rientrano: indirizzi IP, tipo di browser, sistema operativo, nome di dominio del sito dal quale si è effettuato l'accesso, durata della visita e pagine visitate. Questi dati servono solo a far funzionare il sito e a proteggerlo. Le statistiche di visita sono descritte nella Cookie Policy e partono solo con il tuo consenso. I dati potrebbero essere utilizzati per l'accertamento di responsabilità in caso di ipotetici reati informatici.</p>
   <p><strong>Base giuridica:</strong> legittimo interesse del Titolare (art. 6, par. 1, lett. f GDPR).<br>
   <strong>Conservazione:</strong> i log di navigazione sono gestiti da Netlify Inc. (provider di hosting) e conservati per i tempi indicati nella sua informativa.</p>
 
@@ -105,17 +106,25 @@ footer a:hover{color:var(--amber)}
     <thead><tr><th>Fornitore</th><th>Servizio</th><th>Paese</th><th>Privacy</th></tr></thead>
     <tbody>
       <tr><td><strong>Netlify Inc.</strong></td><td>Hosting del sito e modulo del test</td><td>USA (DPF)</td><td><a href="https://www.netlify.com/privacy/" target="_blank">netlify.com/privacy</a></td></tr>
-      <tr><td><strong>Google LLC</strong></td><td>Google Fonts</td><td>USA (DPF)</td><td><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></td></tr>
+      <tr><td><strong>Google LLC</strong></td><td>Google Fonts; Google Analytics (solo con consenso)</td><td>USA (DPF)</td><td><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></td></tr>
       <tr><td><strong>Meta / WhatsApp</strong></td><td>Messaggistica (solo se avviata dall'utente)</td><td>Irlanda/USA</td><td><a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank">whatsapp.com/legal</a></td></tr>
     </tbody>
   </table>
 
   <!-- COOKIE -->
-  <h2>4. Cookie Policy</h2>
+  <h2 id="cookie">4. Cookie Policy</h2>
   <p>I cookie sono piccoli file di testo che i siti visitati inviano al browser dell'utente, dove vengono memorizzati per essere poi ritrasmessi agli stessi siti alla visita successiva.</p>
 
   <h3>Cookie utilizzati da questo sito</h3>
-  <p>Oggi questo sito <strong>non installa cookie</strong>: né tecnici, né statistici, né di profilazione o pubblicitari. Per questo non trovi un banner da accettare. Se in futuro userò strumenti che lo richiedono, aggiornerò questa pagina e ti chiederò il consenso prima di attivarli.</p>
+  <p>Al primo accesso il sito non installa cookie. Quelli di Google Analytics si attivano <strong>solo se clicchi "Accetta"</strong> nel banner. Se rifiuti o chiudi con la X, non parte niente. Puoi cambiare idea quando vuoi: <a href="#preferenze-cookie">apri le preferenze cookie</a>.</p>
+  <table>
+    <thead><tr><th>Nome</th><th>Tipo</th><th>Finalità</th><th>Durata</th></tr></thead>
+    <tbody>
+      <tr><td><code>scelta_cookie</code></td><td><span class="tag tag-green">Tecnico</span></td><td>Ricorda la tua scelta, per non riproporre il banner a ogni visita (memoria del browser, non è inviato a nessuno)</td><td>6 mesi</td></tr>
+      <tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Statistico, Google (solo con consenso)</td><td>Contare le visite, le pagine viste e i clic su WhatsApp</td><td>Fino a 2 anni</td></tr>
+    </tbody>
+  </table>
+  <p>Il sito non usa cookie di profilazione o pubblicitari.</p>
 
   <h3>Gestione dei cookie tramite browser</h3>
   <p>L'utente può in qualsiasi momento modificare le impostazioni del proprio browser per disabilitare o eliminare i cookie. Di seguito i link alle istruzioni dei principali browser:</p>
@@ -148,7 +157,7 @@ footer a:hover{color:var(--amber)}
 <footer>
   <div class="wrap">
     © <script>document.write(new Date().getFullYear())</script> Nicolò Molfetta · P.IVA 03925510129 ·
-    Privacy Policy · <a href="note-legali.html">Note Legali</a>
+    Privacy Policy · <a href="note-legali.html">Note Legali</a> · <a href="#preferenze-cookie">Preferenze cookie</a>
   </div>
 </footer>
 </body>
