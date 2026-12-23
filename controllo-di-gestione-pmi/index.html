@@ -19,9 +19,8 @@
 <meta property="og:image" content="https://nicolomolfetta.it/anteprima.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/caratteri/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/caratteri/caratteri.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://nicolomolfetta.it/controllo-di-gestione-pmi/#servizio", "name": "Controllo di gestione per PMI", "serviceType": "Consulenza controllo di gestione", "description": "Controllo di gestione per PMI, a Varese e in tutta Italia: margini, punto di pareggio e cassa mese per mese. Prima chiamata gratuita di 10 minuti.", "url": "https://nicolomolfetta.it/controllo-di-gestione-pmi/", "provider": {"@id": "https://nicolomolfetta.it/#studio"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Varese"}, {"@type": "AdministrativeArea", "name": "Lombardia"}, {"@type": "Country", "name": "Italia"}]}, {"@type": "ProfessionalService", "@id": "https://nicolomolfetta.it/#studio", "name": "Nicolò Molfetta — Consulente e analista aziendale per PMI", "url": "https://nicolomolfetta.it/", "telephone": "+393509863542", "image": "https://nicolomolfetta.it/nicolo-molfetta.jpg"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Cosa fa un consulente di controllo di gestione?", "acceptedAnswer": {"@type": "Answer", "text": "Raccoglie i numeri veri dell'azienda (estratti conto, fatture, costi del personale), calcola margini e punto di pareggio, prevede entrate e uscite dei mesi successivi e ti aiuta a decidere di conseguenza: prezzi, assunzioni, investimenti."}}, {"@type": "Question", "name": "Che differenza c'è con il commercialista?", "acceptedAnswer": {"@type": "Answer", "text": "Il commercialista si occupa di bilancio, tasse e adempimenti, e guarda soprattutto l'anno già chiuso. Il controllo di gestione guarda il mese in corso e quelli che arrivano. Servono tutti e due, e lavorano meglio se si parlano."}}, {"@type": "Question", "name": "Ha senso anche per un'azienda piccola?", "acceptedAnswer": {"@type": "Answer", "text": "Sì. In un'azienda con pochi dipendenti un lavoro sbagliato o un mese senza incassi pesa di più, perché c'è meno margine per assorbirlo. Il sistema però deve restare semplice, altrimenti dopo due mesi nessuno lo aggiorna."}}, {"@type": "Question", "name": "Quanto costa?", "acceptedAnswer": {"@type": "Answer", "text": "Dipende da quanto è grande l'azienda, da come sono messi i dati e da quanto lavoro c'è da fare. La prima chiamata è gratuita. Il prezzo lo conosci prima di decidere."}}, {"@type": "Question", "name": "Lavori solo a Varese?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sono di base a Varese e lavoro in Lombardia e nel resto d'Italia."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://nicolomolfetta.it/"}, {"@type": "ListItem", "position": 2, "name": "Controllo di gestione per PMI", "item": "https://nicolomolfetta.it/controllo-di-gestione-pmi/"}]}]}</script>
 <style>
 :root{
@@ -74,6 +73,7 @@ footer{position:relative;z-index:1;background:var(--ink);color:rgba(246,240,230,
 footer a{color:rgba(246,240,230,.5);text-decoration:none}
 footer a:hover{color:var(--amber)}
 </style>
+<script src="/consenso.js" defer></script>
 </head>
 <body>
 <nav>
@@ -152,7 +152,7 @@ footer a:hover{color:var(--amber)}
 <footer>
   <div class="wrap foot">
     <div class="foot-logo">Nicolò Molfetta<em style="color:var(--amber);font-style:normal">.</em></div>
-    <div>Analista aziendale · Varese · <a href="/privacy.html">Privacy Policy</a> · <a href="/note-legali.html">Note Legali</a></div>
+    <div>Analista aziendale · Varese · <a href="/privacy.html">Privacy Policy</a> · <a href="/note-legali.html">Note Legali</a> · <a href="#preferenze-cookie">Preferenze cookie</a></div>
     <div>© <span id="yr"></span> · P.IVA 03925510129</div>
   </div>
 </footer>

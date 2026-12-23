@@ -9,9 +9,8 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/caratteri/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/caratteri/caratteri.css">
 <style>
 :root{--ink:#1a1613;--ink-soft:#3a332d;--ink-muted:#6b5f57;--cream:#f6f0e6;--cream-deep:#ede4d3;--amber:#c2541d;--amber-deep:#9d3f12;--serif:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',sans-serif;--line:rgba(26,22,19,.1)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -46,7 +45,9 @@ td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--ink-soft);v
 footer{background:var(--ink);color:rgba(246,240,230,.4);padding:28px 0;text-align:center;font-size:12px}
 footer a{color:rgba(246,240,230,.4);text-decoration:none}
 footer a:hover{color:var(--amber)}
+@media(max-width:640px){table{display:block;overflow-x:auto}}
 </style>
+<script src="/consenso.js" defer></script>
 </head>
 <body>
 <nav>
@@ -59,7 +60,7 @@ footer a:hover{color:var(--amber)}
 <div class="wrap">
   <span class="page-label">Informativa legale</span>
   <h1>Privacy Policy<br>& Cookie Policy</h1>
-  <p class="updated">Ultimo aggiornamento: giugno 2025 · Ai sensi degli artt. 13-14 GDPR (Reg. UE 2016/679) e del D.Lgs. 196/2003 come modificato dal D.Lgs. 101/2018</p>
+  <p class="updated">Ultimo aggiornamento: 23 dicembre 2026 · Ai sensi degli artt. 13-14 GDPR (Reg. UE 2016/679) e del D.Lgs. 196/2003 come modificato dal D.Lgs. 101/2018</p>
 
   <!-- TITOLARE -->
   <h2>1. Titolare del trattamento</h2>
@@ -75,9 +76,9 @@ footer a:hover{color:var(--amber)}
 
   <h3>2.1 Dati di navigazione</h3>
   <p>I sistemi informatici e le procedure software che gestiscono il sito acquisiscono automaticamente alcuni dati la cui trasmissione è implicita nell'utilizzo dei protocolli di comunicazione Internet. Si tratta di informazioni non raccolte per essere associate a interessati identificati, ma che per loro stessa natura potrebbero, tramite elaborazioni e associazioni con dati detenuti da terzi, permettere di identificare gli utenti.</p>
-  <p>In questa categoria rientrano: indirizzi IP, tipo di browser, sistema operativo, nome di dominio del sito dal quale si è effettuato l'accesso, durata della visita e pagine visitate. Questi dati vengono utilizzati al solo fine di ricavare informazioni statistiche anonime sull'uso del sito e per controllarne il corretto funzionamento. I dati potrebbero essere utilizzati per l'accertamento di responsabilità in caso di ipotetici reati informatici.</p>
+  <p>In questa categoria rientrano: indirizzi IP, tipo di browser, sistema operativo, nome di dominio del sito dal quale si è effettuato l'accesso, durata della visita e pagine visitate. Questi dati servono solo a far funzionare il sito e a proteggerlo. Le statistiche di visita sono descritte nella Cookie Policy e partono solo con il tuo consenso. I dati potrebbero essere utilizzati per l'accertamento di responsabilità in caso di ipotetici reati informatici.</p>
   <p><strong>Base giuridica:</strong> legittimo interesse del Titolare (art. 6, par. 1, lett. f GDPR).<br>
-  <strong>Conservazione:</strong> i log di navigazione sono conservati da Netlify Inc. (provider di hosting) per un massimo di 30 giorni.</p>
+  <strong>Conservazione:</strong> i log di navigazione sono gestiti da Netlify Inc. (provider di hosting) e conservati per i tempi indicati nella sua informativa.</p>
 
   <h3>2.2 Contatto via WhatsApp</h3>
   <p>Il sito consente di avviare una conversazione con il Titolare tramite WhatsApp, attraverso un link diretto. Cliccando il pulsante WhatsApp, l'utente viene reindirizzato all'applicazione WhatsApp, gestita da Meta Platforms Ireland Ltd. Il trattamento dei dati che avviene all'interno di WhatsApp (numero di telefono, messaggi, ecc.) è regolato dalla <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener">Privacy Policy di WhatsApp</a>, di cui il Titolare non è responsabile.</p>
@@ -85,38 +86,41 @@ footer a:hover{color:var(--amber)}
   <strong>Base giuridica:</strong> esecuzione di misure precontrattuali su richiesta dell'interessato (art. 6, par. 1, lett. b GDPR).<br>
   <strong>Conservazione:</strong> per il tempo necessario alla gestione del rapporto e comunque non oltre 2 anni dall'ultimo contatto.</p>
 
-  <h3>2.3 Google Fonts</h3>
-  <p>Questo sito utilizza Google Fonts, un servizio di distribuzione di caratteri tipografici fornito da Google LLC (con sede negli Stati Uniti). Quando la pagina si carica, il browser dell'utente scarica i font direttamente dai server di Google, trasmettendo automaticamente l'indirizzo IP dell'utente a Google. Google LLC è certificata nell'ambito del Data Privacy Framework UE-USA, garantendo un livello di protezione adeguato ai sensi dell'art. 45 GDPR.</p>
-  <p>Informativa privacy di Google: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+  <h3>2.3 Test gratuito sul collaboratore</h3>
+  <p>La pagina <a href="/test-collaboratore/">test gratuito</a> contiene un modulo. Compilandolo mi invii questi dati: nome, numero WhatsApp, le risposte date e il risultato del test. Se vuoi, anche il nome dell'azienda e il numero di collaboratori. Il test non chiede il nome del collaboratore a cui stai pensando.</p>
+  <p><strong>Finalità:</strong> mostrarti il risultato e ricontattarti su WhatsApp per parlarne. Non invio newsletter e non cedo i dati ad altri per scopi commerciali.<br>
+  <strong>Base giuridica:</strong> il tuo consenso (art. 6, par. 1, lett. a GDPR), che dai spuntando la casella. Puoi revocarlo in qualsiasi momento scrivendo all'email indicata sopra; la revoca non rende illecito quanto fatto prima.<br>
+  <strong>Obbligatorietà:</strong> nome e numero WhatsApp servono per vedere il risultato. Gli altri campi sono facoltativi. Se preferisci non lasciarli, puoi scrivermi direttamente.<br>
+  <strong>Conservazione:</strong> non oltre 2 anni dall'ultimo contatto, o fino alla tua richiesta di cancellazione.<br>
+  <strong>Dove finiscono:</strong> il modulo è gestito da Netlify Inc., che riceve e conserva gli invii per mio conto, compreso l'indirizzo IP.<br>
+  <strong>Risultato automatico:</strong> il risultato è calcolato in automatico dalle risposte. È un'indicazione orientativa e non produce effetti giuridici su di te o sul collaboratore.</p>
+
 
   <!-- TERZI -->
   <h2>3. Soggetti terzi coinvolti</h2>
   <table>
     <thead><tr><th>Fornitore</th><th>Servizio</th><th>Paese</th><th>Privacy</th></tr></thead>
     <tbody>
-      <tr><td><strong>Netlify Inc.</strong></td><td>Hosting del sito</td><td>USA (DPF)</td><td><a href="https://www.netlify.com/privacy/" target="_blank">netlify.com/privacy</a></td></tr>
-      <tr><td><strong>Google LLC</strong></td><td>Google Fonts</td><td>USA (DPF)</td><td><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></td></tr>
+      <tr><td><strong>Netlify Inc.</strong></td><td>Hosting del sito e modulo del test</td><td>USA (DPF)</td><td><a href="https://www.netlify.com/privacy/" target="_blank">netlify.com/privacy</a></td></tr>
+      <tr><td><strong>Google LLC</strong></td><td>Google Analytics (solo con consenso)</td><td>USA (DPF)</td><td><a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a></td></tr>
       <tr><td><strong>Meta / WhatsApp</strong></td><td>Messaggistica (solo se avviata dall'utente)</td><td>Irlanda/USA</td><td><a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank">whatsapp.com/legal</a></td></tr>
     </tbody>
   </table>
 
   <!-- COOKIE -->
-  <h2>4. Cookie Policy</h2>
-  <p>I cookie sono piccoli file di testo che i siti visitati inviano al browser dell'utente, dove vengono memorizzati per essere poi ritrasmessi agli stessi siti alla visita successiva. Questo sito utilizza esclusivamente cookie tecnici strettamente necessari al suo funzionamento.</p>
+  <h2 id="cookie">4. Cookie Policy</h2>
+  <p>I cookie sono piccoli file di testo che i siti visitati inviano al browser dell'utente, dove vengono memorizzati per essere poi ritrasmessi agli stessi siti alla visita successiva.</p>
 
   <h3>Cookie utilizzati da questo sito</h3>
+  <p>Al primo accesso il sito non installa cookie. Quelli di Google Analytics si attivano <strong>solo se clicchi "Accetta"</strong> nel banner. Se rifiuti o chiudi con la X, non parte niente. Puoi cambiare idea quando vuoi: <a href="#preferenze-cookie">apri le preferenze cookie</a>.</p>
   <table>
     <thead><tr><th>Nome</th><th>Tipo</th><th>Finalità</th><th>Durata</th></tr></thead>
     <tbody>
-      <tr>
-        <td><code>cookie_consent</code></td>
-        <td><span class="tag tag-green">Tecnico</span></td>
-        <td>Memorizza la preferenza dell'utente riguardo al consenso cookie (necessario per non riproporre il banner)</td>
-        <td>12 mesi</td>
-      </tr>
+      <tr><td><code>scelta_cookie</code></td><td><span class="tag tag-green">Tecnico</span></td><td>Ricorda la tua scelta, per non riproporre il banner a ogni visita (memoria del browser, non è inviato a nessuno)</td><td>6 mesi</td></tr>
+      <tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Statistico, Google (solo con consenso)</td><td>Contare visite, pagine viste, scorrimento, clic e tappe del test (mai nome o numero di telefono)</td><td>Fino a 2 anni</td></tr>
     </tbody>
   </table>
-  <p>Il sito <strong>non utilizza</strong> cookie di profilazione, cookie analitici, cookie di marketing o cookie di terze parti per finalità pubblicitarie.</p>
+  <p>Il sito non usa cookie di profilazione o pubblicitari.</p>
 
   <h3>Gestione dei cookie tramite browser</h3>
   <p>L'utente può in qualsiasi momento modificare le impostazioni del proprio browser per disabilitare o eliminare i cookie. Di seguito i link alle istruzioni dei principali browser:</p>
@@ -149,7 +153,7 @@ footer a:hover{color:var(--amber)}
 <footer>
   <div class="wrap">
     © <script>document.write(new Date().getFullYear())</script> Nicolò Molfetta · P.IVA 03925510129 ·
-    Privacy Policy · <a href="note-legali.html">Note Legali</a>
+    Privacy Policy · <a href="note-legali.html">Note Legali</a> · <a href="#preferenze-cookie">Preferenze cookie</a>
   </div>
 </footer>
 </body>
