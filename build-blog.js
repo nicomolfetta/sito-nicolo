@@ -134,6 +134,20 @@ const ANCORE_PILASTRO = [
 
 // Pagine servizio: gli articoli di una categoria linkano il servizio corrispondente.
 const SERVIZI = {
+  Organizzazione: {
+    url: '/organizzazione-aziendale-pmi/',
+    // articoli di altre categorie che parlano di ruoli e responsabili
+    anche: ['responsabili-non-pronti-vero-motivo', 'manager-piu-bravo-problema-piu-grande',
+      'collaboratore-pigro-problema-chiarezza-obiettivi', 'team-non-disobbedisce-problema-chiarezza-leadership'],
+    ancore: [
+      'come lavoro su organigramma e ruoli',
+      'la consulenza di organizzazione aziendale per PMI',
+      'mettere in chiaro chi risponde di cosa',
+      'ruoli e mansionari scritti, area per area',
+      'dare a ogni responsabile un risultato preciso',
+      'cosa fa un consulente di organizzazione aziendale'
+    ]
+  },
   Numeri: {
     url: '/controllo-di-gestione-pmi/',
     ancore: [
@@ -255,8 +269,9 @@ for (const a of articoli) {
   const iPil = articoli.indexOf(a) % ANCORE_PILASTRO.length;
   const pil = a.slug === PILASTRO ? '' :
     '<p class="seo-test">Il punto da cui parte tutto: <a href="/blog/' + PILASTRO + '.html">' + ANCORE_PILASTRO[iPil] + '</a>.</p>';
-  const srv = SERVIZI[a.categoria];
-  const iSrv = articoli.filter(x => x.categoria === a.categoria).indexOf(a);
+  const servizioDi = x => Object.keys(SERVIZI).find(k => (SERVIZI[k].anche || []).includes(x.slug)) || x.categoria;
+  const srv = SERVIZI[servizioDi(a)];
+  const iSrv = articoli.filter(x => servizioDi(x) === servizioDi(a)).indexOf(a);
   const servizio = srv
     ? '<p class="seo-test">Vuoi farlo nella tua azienda? <a href="' + srv.url + '">' + srv.ancore[iSrv % srv.ancore.length] + '</a>.</p>'
     : '';
@@ -299,6 +314,7 @@ const oggi = new Date().toISOString().slice(0, 10);
 const urls = [
   { loc: SITE + '/', lastmod: oggi, priority: '1.0' },
   { loc: SITE + '/blog/', lastmod: articoli[0] ? articoli[0].data : oggi, priority: '0.8' },
+  { loc: SITE + '/organizzazione-aziendale-pmi/', lastmod: '2026-12-23', priority: '0.9' },
   { loc: SITE + '/controllo-di-gestione-pmi/', lastmod: '2026-12-23', priority: '0.9' },
   { loc: SITE + '/test-collaboratore/', lastmod: oggi, priority: '0.8' },
   ...articoli.map(a => ({ loc: SITE + '/blog/' + a.slug + '.html', lastmod: a.modificato, priority: '0.7' }))
