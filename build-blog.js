@@ -146,6 +146,13 @@ const SERVIZI = {
   }
 };
 
+// Articoli che linkano un servizio preciso, diverso da quello della categoria.
+const SERVIZI_ARTICOLO = {
+  'assumere-persona-sbagliata-come-smettere': { url: '/selezione-personale-pmi/', ancora: 'come costruire un metodo di selezione del personale' },
+  'hai-assunto-le-persone-giuste-perche-non-rendono': { url: '/selezione-personale-pmi/', ancora: 'selezione e inserimento delle persone nelle PMI' },
+  'stipendio-alto-perche-migliore-collaboratore-lascia': { url: '/selezione-personale-pmi/', ancora: 'la consulenza sulla selezione del personale per PMI' }
+};
+
 // "Leggi anche": 3 articoli della stessa categoria, scelti a rotazione
 // così ogni articolo riceve link da altri articoli (nessuno resta orfano).
 function correlati(a) {
@@ -257,7 +264,10 @@ for (const a of articoli) {
     '<p class="seo-test">Il punto da cui parte tutto: <a href="/blog/' + PILASTRO + '.html">' + ANCORE_PILASTRO[iPil] + '</a>.</p>';
   const srv = SERVIZI[a.categoria];
   const iSrv = articoli.filter(x => x.categoria === a.categoria).indexOf(a);
-  const servizio = srv
+  const srvArt = SERVIZI_ARTICOLO[a.slug];
+  const servizio = srvArt
+    ? '<p class="seo-test">Vuoi farlo nella tua azienda? <a href="' + srvArt.url + '">' + srvArt.ancora + '</a>.</p>'
+    : srv
     ? '<p class="seo-test">Vuoi farlo nella tua azienda? <a href="' + srv.url + '">' + srv.ancore[iSrv % srv.ancore.length] + '</a>.</p>'
     : '';
   const blocco = '\n<!-- SEO:CORRELATI -->\n' + servizio + pil + test +
@@ -300,6 +310,7 @@ const urls = [
   { loc: SITE + '/', lastmod: oggi, priority: '1.0' },
   { loc: SITE + '/blog/', lastmod: articoli[0] ? articoli[0].data : oggi, priority: '0.8' },
   { loc: SITE + '/controllo-di-gestione-pmi/', lastmod: '2026-12-23', priority: '0.9' },
+  { loc: SITE + '/selezione-personale-pmi/', lastmod: '2026-12-29', priority: '0.9' },
   { loc: SITE + '/test-collaboratore/', lastmod: oggi, priority: '0.8' },
   ...articoli.map(a => ({ loc: SITE + '/blog/' + a.slug + '.html', lastmod: a.modificato, priority: '0.7' }))
 ];
