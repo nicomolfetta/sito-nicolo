@@ -164,7 +164,8 @@ const SERVIZI = {
 const SERVIZI_ARTICOLO = {
   'assumere-persona-sbagliata-come-smettere': { url: '/selezione-personale-pmi/', ancora: 'come costruire un metodo di selezione del personale' },
   'hai-assunto-le-persone-giuste-perche-non-rendono': { url: '/selezione-personale-pmi/', ancora: 'selezione e inserimento delle persone nelle PMI' },
-  'stipendio-alto-perche-migliore-collaboratore-lascia': { url: '/selezione-personale-pmi/', ancora: 'la consulenza sulla selezione del personale per PMI' }
+  'stipendio-alto-perche-migliore-collaboratore-lascia': { url: '/selezione-personale-pmi/', ancora: 'la consulenza sulla selezione del personale per PMI' },
+  'responsabili-non-pronti-vero-motivo': { url: '/passaggio-generazionale-azienda-familiare/', ancora: 'come lavoro sul passaggio generazionale nelle aziende di famiglia' }
 };
 
 // "Leggi anche": 3 articoli della stessa categoria, scelti a rotazione
@@ -327,6 +328,7 @@ const urls = [
   { loc: SITE + '/organizzazione-aziendale-pmi/', lastmod: '2026-12-29', priority: '0.9' },
   { loc: SITE + '/controllo-di-gestione-pmi/', lastmod: '2026-12-23', priority: '0.9' },
   { loc: SITE + '/selezione-personale-pmi/', lastmod: '2026-12-29', priority: '0.9' },
+  { loc: SITE + '/passaggio-generazionale-azienda-familiare/', lastmod: '2026-12-29', priority: '0.9' },
   { loc: SITE + '/test-collaboratore/', lastmod: oggi, priority: '0.8' },
   ...articoli.map(a => ({ loc: SITE + '/blog/' + a.slug + '.html', lastmod: a.modificato, priority: '0.7' }))
 ];
