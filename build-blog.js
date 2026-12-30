@@ -162,6 +162,11 @@ const SERVIZI = {
 
 // Articoli che linkano un servizio preciso, diverso da quello della categoria.
 const SERVIZI_ARTICOLO = {
+  'responsabile-vendite-segue-troppi-agenti': { url: '/consulenza-commerciale-pmi/', ancora: 'come organizzare la vendita in una PMI' },
+  'perche-continui-cambiare-venditori-fatturato-non-cambia': { url: '/consulenza-commerciale-pmi/', ancora: 'la consulenza commerciale per PMI' },
+  'miglior-venditore-rovina-azienda': { url: '/consulenza-commerciale-pmi/', ancora: 'costruire un metodo di vendita che non dipende da una persona' },
+  'perche-i-tuoi-clienti-migliori-ti-stanno-rovinando': { url: '/consulenza-commerciale-pmi/', ancora: 'come lavoro su prezzi, sconti e clienti storici' },
+  'cliente-si-allontana-problema-non-aspettare': { url: '/consulenza-commerciale-pmi/', ancora: 'mettere ordine nella vendita e nel rapporto con i clienti' },
   'assumere-persona-sbagliata-come-smettere': { url: '/selezione-personale-pmi/', ancora: 'come costruire un metodo di selezione del personale' },
   'hai-assunto-le-persone-giuste-perche-non-rendono': { url: '/selezione-personale-pmi/', ancora: 'selezione e inserimento delle persone nelle PMI' },
   'stipendio-alto-perche-migliore-collaboratore-lascia': { url: '/selezione-personale-pmi/', ancora: 'la consulenza sulla selezione del personale per PMI' },
@@ -329,6 +334,7 @@ const urls = [
   { loc: SITE + '/controllo-di-gestione-pmi/', lastmod: '2026-12-23', priority: '0.9' },
   { loc: SITE + '/selezione-personale-pmi/', lastmod: '2026-12-29', priority: '0.9' },
   { loc: SITE + '/passaggio-generazionale-azienda-familiare/', lastmod: '2026-12-29', priority: '0.9' },
+  { loc: SITE + '/consulenza-commerciale-pmi/', lastmod: '2026-12-30', priority: '0.9' },
   { loc: SITE + '/test-collaboratore/', lastmod: oggi, priority: '0.8' },
   ...articoli.map(a => ({ loc: SITE + '/blog/' + a.slug + '.html', lastmod: a.modificato, priority: '0.7' }))
 ];
