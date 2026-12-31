@@ -452,7 +452,7 @@
     $("livella-desc").setAttribute("aria-label", "Livella: il problema pende verso " + (pos < 45 ? "la persona" : pos > 55 ? "il sistema" : "entrambi i lati"));
 
     var lettera = esito.codice === "A0" ? "A" : esito.codice;
-    var msg = "Ciao Nicolò" + (nome ? ", sono " + nome : "") + ". Ho fatto il test sul collaboratore, risultato " + lettera + ". Vorrei parlarne.";
+    var msg = "Ciao Nicolò" + (nome ? ", sono " + nome : "") + ". Ho fatto il test sul collaboratore, risultato " + lettera + ". Vorrei parlarne con te 10 minuti, senza impegno. Quando posso chiamarti?";
     $("whatsapp-link").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
 
     mostra("s-risultato", "titolo-risultato");
