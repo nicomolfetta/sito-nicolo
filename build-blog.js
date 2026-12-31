@@ -173,6 +173,50 @@ const SERVIZI_ARTICOLO = {
   'responsabili-non-pronti-vero-motivo': { url: '/passaggio-generazionale-azienda-familiare/', ancora: 'come lavoro sul passaggio generazionale nelle aziende di famiglia' }
 };
 
+// Messaggio WhatsApp già pronto nel box finale: ogni articolo dice di cosa si vuole parlare.
+// Articolo nuovo senza riga qui sotto: parte il messaggio generico.
+const ARGOMENTO_WA = {
+  'azienda-dipende-dal-titolare': "sull'azienda che dipende tutta dal titolare",
+  'collaboratore-pigro-problema-chiarezza-obiettivi': "sugli obiettivi poco chiari ai collaboratori",
+  'stipendio-alto-perche-migliore-collaboratore-lascia': "sullo stipendio e sui collaboratori bravi che se ne vanno",
+  'manager-piu-bravo-problema-piu-grande': "sul responsabile bravo che diventa un collo di bottiglia",
+  'errori-imprenditore-scriverli-ti-rende-forte': "sugli errori dell'imprenditore",
+  'cliente-si-allontana-problema-non-aspettare': "sui clienti che si allontanano",
+  'candidato-perfetto-non-esiste-quello-che-sai-preparare': "sul candidato perfetto che non esiste",
+  'miglior-collaboratore-smesso-crescere-motivo': "sul collaboratore bravo che ha smesso di crescere",
+  'perche-azienda-non-cresce-non-e-mercato': "sul perché un'azienda non cresce",
+  'collaboratore-tossico-non-esiste-la-verita': "sul collaboratore che crea problemi in azienda",
+  'fatturato-in-calo-problema-non-mercato': "sul fatturato in calo",
+  'non-hai-problema-di-tempo-premi-mal-assegnati': "sul tempo che non basta mai",
+  'delegare-in-azienda-errore-che-rovina-risultati': "su come delegare in azienda",
+  'team-non-disobbedisce-problema-chiarezza-leadership': "sulle decisioni poco chiare al team",
+  'dipendente-mediocre-che-stai-proteggendo-tu': "sul collaboratore che non rende",
+  'hai-assunto-le-persone-giuste-perche-non-rendono': "sulle persone giuste che non rendono",
+  'perche-la-tua-pubblicita-non-vende': "sulla pubblicità che non vende",
+  'fido-bancario-affonda-azienda': "sul fido bancario",
+  'vera-causa-fallimenti-aziendali-non-quella-che-racconti': "sulle vere cause delle crisi aziendali",
+  'incassi-in-ritardo-problema-comunicazione-uffici': "sugli incassi in ritardo",
+  'responsabile-vendite-segue-troppi-agenti': "sul responsabile vendite che segue troppi agenti",
+  'migliori-venditori-scartano-tua-azienda-prima-colloquio': "su come trovare venditori validi",
+  'hai-motivato-il-tuo-team-perche-i-risultati-non-arrivano': "sul team motivato che non porta risultati",
+  'assumere-persona-sbagliata-come-smettere': "su come smettere di assumere la persona sbagliata",
+  'piu-fatturi-piu-rischi-di-fallire': "sui rischi di fatturare di più",
+  'miglior-collaboratore-ti-sta-rovinando-azienda': "sull'azienda che si appoggia troppo al collaboratore migliore",
+  'tagliare-stipendio-imprenditore-fa-guadagnare-meno': "sullo stipendio dell'imprenditore",
+  'perche-continui-cambiare-venditori-fatturato-non-cambia': "sui venditori che cambiano e il fatturato che resta uguale",
+  'perche-i-tuoi-clienti-migliori-ti-stanno-rovinando': "sui clienti grandi che pesano troppo",
+  'azienda-sana-sulla-carta-vicina-al-collasso': "sui numeri che sembrano a posto e nascondono un rischio",
+  'responsabili-non-pronti-vero-motivo': "sui responsabili che non sono mai pronti",
+  'miglior-venditore-rovina-azienda': "sull'azienda che dipende dal venditore migliore",
+  'servizio-piu-venduto-fa-guadagnare-meno': "sul servizio più venduto che fa guadagnare meno",
+  'licenziare-troppo-poco-costa-piu-di-quanto-pensi': "sul tenere in azienda le persone sbagliate"
+};
+function linkWhatsApp(slug) {
+  const inizio = ARGOMENTO_WA[slug] ? "ho letto l'articolo " + ARGOMENTO_WA[slug] : 'ho letto un articolo sul tuo blog';
+  return 'https://wa.me/393713434568?text=' + encodeURIComponent('Ciao Nicolò, ' + inizio +
+    '. Vorrei parlarne con te nella chiamata gratuita di 10 minuti, senza impegno. Quando posso chiamarti?');
+}
+
 // "Leggi anche": 3 articoli della stessa categoria, scelti a rotazione
 // così ogni articolo riceve link da altri articoli (nessuno resta orfano).
 function correlati(a) {
@@ -296,6 +340,9 @@ for (const a of articoli) {
     '<!-- /SEO:CORRELATI -->\n';
   if (html.includes('<div class="cta-box">')) html = html.replace('<div class="cta-box">', blocco + '<div class="cta-box">');
   else html = html.replace('</article>', blocco + '</article>');
+
+  // 8. messaggio WhatsApp su misura per l'articolo
+  html = html.replace(/https:\/\/wa\.me\/393713434568(?:\?text=[^"]*)?(?=")/g, linkWhatsApp(a.slug));
 
   fs.writeFileSync(file, html, 'utf8');
 }
